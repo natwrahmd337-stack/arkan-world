@@ -1357,6 +1357,39 @@ function closeNotifications() {
   notificationsPanel.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
+  /* إدارة قراءة إشعارات أركان */
+
+function updateNotificationCount() {
+  const count = document.querySelectorAll(
+    ".notification-item.unread"
+  ).length;
+
+  const badge = document.getElementById("notificationCount");
+
+  badge.textContent = count > 99 ? "99+" : count;
+  badge.hidden = count === 0;
+}
+
+function markNotificationAsRead(notificationElement) {
+  if (!notificationElement) return;
+
+  notificationElement.classList.remove("unread");
+  notificationElement.classList.add("read");
+
+  updateNotificationCount();
+}
+
+document.getElementById("markAllNotificationsRead")
+  .addEventListener("click", function() {
+    document.querySelectorAll(
+      ".notification-item.unread"
+    ).forEach(function(item) {
+      item.classList.remove("unread");
+      item.classList.add("read");
+    });
+
+    updateNotificationCount();
+  });
 /* رسالة قصيرة */
 let toastTimer;
 

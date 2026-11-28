@@ -1357,7 +1357,8 @@ function closeNotifications() {
   notificationsPanel.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
-  /* إدارة قراءة إشعارات أركان */
+
+/* إدارة قراءة إشعارات أركان */
 
 function updateNotificationCount() {
   const count = document.querySelectorAll(
@@ -1365,6 +1366,8 @@ function updateNotificationCount() {
   ).length;
 
   const badge = document.getElementById("notificationCount");
+
+  if (!badge) return;
 
   badge.textContent = count > 99 ? "99+" : count;
   badge.hidden = count === 0;
@@ -1379,8 +1382,56 @@ function markNotificationAsRead(notificationElement) {
   updateNotificationCount();
 }
 
+/* إنشاء بطاقة إشعار */
+
+function addArkanNotification(data) {
+  const list = document.getElementById("notificationsList");
+  const empty = document.getElementById("notificationsEmpty");
+
+  if (!list || !data) return;
+
+  const item = document.createElement("div");
+  item.className = "notification-item " +
+    (data.unread ? "unread" : "read");
+
+  const icon = document.createElement("div");
+  icon.className = "notification-item-icon";
+  icon.textContent = data.icon || "🔔";
+
+  const content = document.createElement("div");
+  content.className = "notification-item-content";
+
+  const title = document.createElement("strong");
+  title.textContent = data.title || "إشعار جديد";
+
+  const message = document.createElement("p");
+  message.textContent = data.message || "";
+
+  const time = document.createElement("span");
+  time.className = "notification-item-time";
+  time.textContent = data.time || "";
+
+  const dot = document.createElement("span");
+  dot.className = "notification-unread-dot";
+
+  content.append(title, message, time);
+  item.append(icon, content, dot);
+
+  item.addEventListener("click", function() {
+    markNotificationAsRead(item);
+  });
+
+  list.prepend(item);
+
+  if (empty) empty.hidden = true;
+
+  updateNotificationCount();
+}
+
+/* قراءة جميع الإشعارات */
+
 document.getElementById("markAllNotificationsRead")
-  .addEventListener("click", function() {
+  ?.addEventListener("click", function() {
     document.querySelectorAll(
       ".notification-item.unread"
     ).forEach(function(item) {
@@ -1390,16 +1441,7 @@ document.getElementById("markAllNotificationsRead")
 
     updateNotificationCount();
   });
-/* رسالة قصيرة */
-let toastTimer;
 
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
-}
 
 /* الساعة والتاريخ */
 function updateLocalClock() {

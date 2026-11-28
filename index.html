@@ -1358,7 +1358,10 @@ function closeNotifications() {
   document.body.style.overflow = "";
 }
 
-/* إدارة قراءة إشعارات أركان */
+
+/* ===== مركز إشعارات أركان المرتبط بـ Supabase ===== */
+
+const notificationSupabase = window.arkanSupabase;
 
 function updateNotificationCount() {
   const count = document.querySelectorAll(
@@ -1373,26 +1376,69 @@ function updateNotificationCount() {
   badge.hidden = count === 0;
 }
 
-function markNotificationAsRead(notificationElement) {
-  if (!notificationElement) return;
+function showNotificationsEmpty() {
+  const list = document.getElementById("notificationsList");
+  if (!list) return;
 
-  notificationElement.classList.remove("unread");
-  notificationElement.classList.add("read");
+  list.innerHTML = "";
+
+  const empty = document.createElement("div");
+  empty.className = "notifications-empty";
+
+  const icon = document.createElement("span");
+  icon.textContent = "♧";
+
+  const title = document.createElement("strong");
+  title.textContent = currentLang === "ar"
+    ? "لا توجد إشعارات حالياً"
+    : "No notifications yet";
+
+  const message = document.createElement("p");
+  message.textContent = currentLang === "ar"
+    ? "ستظهر هنا تحديثات حجوزاتك ورسائل أركان."
+    : "Your booking updates and Arkan messages will appear here.";
+
+  empty.append(icon, title, message);
+  list.appendChild(empty);
 
   updateNotificationCount();
 }
 
-/* إنشاء بطاقة إشعار */
+async function markNotificationAsRead(item) {
+  if (!item || !item.classList.contains("unread")) return;
+
+  const notificationId = item.dataset.notificationId;
+
+  if (!notificationId || !notificationSupabase) return;
+
+  const { error } = await notificationSupabase.rpc(
+    "mark_customer_notification_read",
+    { p_notification_id: notificationId }
+  );
+
+  if (error) {
+    console.error("تعذر تحديث حالة الإشعار:", error);
+    return;
+  }
+
+  item.classList.remove("unread");
+  item.classList.add("read");
+
+  updateNotificationCount();
+}
 
 function addArkanNotification(data) {
   const list = document.getElementById("notificationsList");
-  const empty = document.getElementById("notificationsEmpty");
-
   if (!list || !data) return;
+
+  const empty = list.querySelector(".notifications-empty");
+  if (empty) empty.remove();
 
   const item = document.createElement("div");
   item.className = "notification-item " +
-    (data.unread ? "unread" : "read");
+    (data.is_read ? "read" : "unread");
+
+  item.dataset.notificationId = data.id || "";
 
   const icon = document.createElement("div");
   icon.className = "notification-item-icon";
@@ -1409,7 +1455,13 @@ function addArkanNotification(data) {
 
   const time = document.createElement("span");
   time.className = "notification-item-time";
-  time.textContent = data.time || "";
+
+  time.textContent = data.created_at
+    ? new Date(data.created_at).toLocaleString(
+        currentLang === "ar" ? "ar" : "en",
+        { dateStyle: "medium", timeStyle: "short" }
+      )
+    : "";
 
   const dot = document.createElement("span");
   dot.className = "notification-unread-dot";
@@ -1423,24 +1475,93 @@ function addArkanNotification(data) {
 
   list.prepend(item);
 
-  if (empty) empty.hidden = true;
-
   updateNotificationCount();
+}
+
+/* جلب إشعارات حساب المسافر */
+
+async function loadCustomerNotifications() {
+  const list = document.getElementById("notificationsList");
+
+  if (!list || !notificationSupabase) return;
+
+  list.innerHTML = "";
+
+  const loading = document.createElement("div");
+  loading.className = "notifications-empty";
+  loading.textContent = currentLang === "ar"
+    ? "جارٍ تحميل الإشعارات..."
+    : "Loading notifications...";
+
+  list.appendChild(loading);
+
+  try {
+    const { data: userData, error: userError } =
+      await notificationSupabase.auth.getUser();
+
+    if (userError) throw userError;
+
+    if (!userData.user) {
+      showNotificationsEmpty();
+      return;
+    }
+
+    const { data, error } = await notificationSupabase
+      .from("customer_notifications")
+      .select("id,title,message,icon,is_read,created_at")
+      .order("created_at", { ascending: true })
+      .limit(50);
+
+    if (error) throw error;
+
+    list.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      showNotificationsEmpty();
+      return;
+    }
+
+    data.forEach(function(notification) {
+      addArkanNotification(notification);
+    });
+
+    updateNotificationCount();
+
+  } catch (error) {
+    console.error("تعذر تحميل إشعارات أركان:", error);
+
+    list.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "notifications-empty";
+    message.textContent = currentLang === "ar"
+      ? "تعذر تحميل الإشعارات حالياً."
+      : "Unable to load notifications.";
+
+    list.appendChild(message);
+  }
 }
 
 /* قراءة جميع الإشعارات */
 
 document.getElementById("markAllNotificationsRead")
-  ?.addEventListener("click", function() {
-    document.querySelectorAll(
-      ".notification-item.unread"
-    ).forEach(function(item) {
-      item.classList.remove("unread");
-      item.classList.add("read");
-    });
+  ?.addEventListener("click", async function() {
 
-    updateNotificationCount();
+    const unreadItems = Array.from(
+      document.querySelectorAll(".notification-item.unread")
+    );
+
+    for (const item of unreadItems) {
+      await markNotificationAsRead(item);
+    }
+
   });
+
+/* تحميل الإشعارات عند فتح المركز */
+
+document.getElementById("notificationBtn")
+  ?.addEventListener("click", loadCustomerNotifications);
+
 
 
 /* الساعة والتاريخ */

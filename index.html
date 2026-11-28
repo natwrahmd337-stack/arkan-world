@@ -129,7 +129,48 @@
     }
 
     .icon-btn:active { transform:scale(.96); }
+/* زر الإشعارات */
+.icon-btn.notification-btn {
+  position:relative;
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  color:var(--gold-light);
+  font-size:22px;
+  cursor:pointer;
+}
 
+.notification-bell {
+  display:block;
+  line-height:1;
+}
+
+.notification-count {
+  position:absolute;
+  top:-5px;
+  inset-inline-end:-5px;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:20px;
+  background:#b93636;
+  color:#fff;
+  border:2px solid #103b38;
+  font-size:9px;
+  font-weight:900;
+  line-height:1;
+}
+
+.notification-count[hidden] {
+  display:none !important;
+}
+
+.notification-btn:active {
+  transform:scale(.94);
+}
     .hero {
       margin:18px 16px 0;
       height:360px;

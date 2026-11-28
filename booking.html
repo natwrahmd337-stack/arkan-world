@@ -3363,6 +3363,7 @@ function openBookingForm(trip) {
   }
 
 
+
 async function submitPublicBooking(event) {
   event.preventDefault();
 
@@ -3384,9 +3385,19 @@ async function submitPublicBooking(event) {
     city: String(formData.get("city") || "").trim(),
     trip_id: selectedTrip.id,
     room_type: String(formData.get("room_type") || ""),
-    travelers_count: Number(formData.get("travelers_count")),
+    travelers_count: 1,
     booking_notes: String(formData.get("booking_notes") || "").trim(),
-    website: String(formData.get("website") || "")
+    website: String(formData.get("website") || ""),
+
+    traveler: {
+      date_of_birth: String(formData.get("date_of_birth") || ""),
+      nationality: String(formData.get("nationality") || "").trim(),
+      gender: String(formData.get("gender") || ""),
+      passport_number: String(formData.get("passport_number") || "").trim(),
+      passport_expiry: String(formData.get("passport_expiry") || ""),
+      visa_number: String(formData.get("visa_number") || "").trim(),
+      visa_expiry: String(formData.get("visa_expiry") || "")
+    }
   };
 
   if (payload.website) {
@@ -3397,51 +3408,30 @@ async function submitPublicBooking(event) {
   button.disabled = true;
   button.textContent = "جارٍ إرسال الطلب...";
   message.textContent = "";
+  message.style.color = "#6b1f2a";
 
   try {
-    // التحقق من وجود جلسة مسافر
-    const { data: sessionData, error: sessionError } =
-      await db.auth.getSession();
+    // جميع الحجوزات تمر عبر الدالة الآمنة
+    // الدالة تتحقق من جلسة العميل وتحدد ملفه تلقائياً
+    const { data, error } = await db.functions.invoke(
+      BOOKING_FUNCTION,
+      { body: payload }
+    );
 
-    if (sessionError) throw sessionError;
-
-    let result;
-
-    if (sessionData.session) {
-      // المسافر المسجل: الحجز عبر الدالة الآمنة
-      const { data, error } = await db.rpc(
-        "create_customer_booking",
-        {
-          p_trip_id: selectedTrip.id,
-          p_room_type: payload.room_type,
-          p_travelers_count: payload.travelers_count,
-          p_booking_notes: payload.booking_notes || null
-        }
-      );
-
-      if (error) throw error;
-
-      result = data;
-
-    } else {
-      // الزائر: الحفاظ على الحجز العام الحالي
-      const { data, error } = await db.functions.invoke(
-        BOOKING_FUNCTION,
-        { body: payload }
-      );
-
-      if (error) throw error;
-
-      result = data;
-    }
-
-    if (!result || result.success !== true) {
+    if (error) {
+      console.error("Booking function error:", error);
       throw new Error(
-        result?.message || "لم يتم قبول طلب الحجز."
+        data?.message || error.message || "تعذر إرسال طلب الحجز."
       );
     }
 
-    showPaymentStep(result);
+    if (!data || data.success !== true) {
+      throw new Error(
+        data?.message || "لم يتم قبول طلب الحجز."
+      );
+    }
+
+    showPaymentStep(data);
 
   } catch (error) {
     console.error("Booking submission error:", error);
@@ -3454,6 +3444,7 @@ async function submitPublicBooking(event) {
     button.textContent = "إعادة إرسال طلب الحجز";
   }
 }
+
 
 /* =====================================
    ARKAN VOICES - LOAD PUBLISHED MESSAGES

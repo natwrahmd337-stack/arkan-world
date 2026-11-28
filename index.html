@@ -1541,7 +1541,38 @@ async function loadCustomerNotifications() {
     list.appendChild(message);
   }
 }
+/* تحديث عداد الإشعارات عند فتح التطبيق */
 
+async function loadUnreadNotificationCount() {
+  const badge = document.getElementById("notificationCount");
+
+  if (!badge || !notificationSupabase) return;
+
+  try {
+    const { data: userData } =
+      await notificationSupabase.auth.getUser();
+
+    if (!userData.user) {
+      badge.hidden = true;
+      return;
+    }
+
+    const { count, error } = await notificationSupabase
+      .from("customer_notifications")
+      .select("id", { count: "exact", head: true })
+      .eq("is_read", false);
+
+    if (error) throw error;
+
+    badge.textContent = count > 99 ? "99+" : count;
+    badge.hidden = !count;
+
+  } catch (error) {
+    console.error("تعذر تحديث عداد الإشعارات:", error);
+  }
+}
+
+loadUnreadNotificationCount();
 /* قراءة جميع الإشعارات */
 
 document.getElementById("markAllNotificationsRead")

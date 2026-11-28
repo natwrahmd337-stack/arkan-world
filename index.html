@@ -710,11 +710,31 @@
       </div>
     </div>
 
-    <div class="top-actions">
-      <button class="icon-btn portal-back-btn" id="portalBackBtn" type="button" onclick="closeBookingPortal()" aria-label="الرجوع للرئيسية" hidden><span>→</span><small>رجوع</small></button>
-      <button class="icon-btn lang" type="button" onclick="toggleLang()" aria-label="Change language">EN</button>
-      <button class="icon-btn menu-trigger" type="button" onclick="openDrawer()" aria-label="فتح قائمة التطبيق" aria-haspopup="true"><span class="menu-glyph"><i></i><i></i><i></i></span></button>
-    </div>
+<div class="top-actions">
+
+  <button class="icon-btn portal-back-btn" id="portalBackBtn"
+    type="button" onclick="closeBookingPortal()"
+    aria-label="الرجوع للرئيسية" hidden>
+    <span>→</span><small>رجوع</small>
+  </button>
+
+  <button class="icon-btn notification-btn" id="notificationBtn"
+    type="button" onclick="openNotifications()"
+    aria-label="الإشعارات">
+    <span class="notification-bell">♧</span>
+    <span class="notification-count" id="notificationCount" hidden>0</span>
+  </button>
+
+  <button class="icon-btn lang" type="button"
+    onclick="toggleLang()" aria-label="Change language">EN</button>
+
+  <button class="icon-btn menu-trigger" type="button"
+    onclick="openDrawer()" aria-label="فتح قائمة التطبيق"
+    aria-haspopup="true">
+    <span class="menu-glyph"><i></i><i></i><i></i></span>
+  </button>
+
+</div>
   </header>
 
   <main>

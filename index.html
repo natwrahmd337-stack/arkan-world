@@ -1255,7 +1255,31 @@ document.addEventListener("keydown", function(event) {
 drawerElement.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", closeDrawer);
 });
+/* مركز إشعارات أركان */
 
+const notificationsPanel =
+  document.getElementById("notificationsPanel");
+
+const notificationsBackdrop =
+  document.getElementById("notificationsBackdrop");
+
+function openNotifications() {
+  closeDrawer();
+
+  notificationsPanel.classList.add("show");
+  notificationsBackdrop.classList.add("show");
+
+  notificationsPanel.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeNotifications() {
+  notificationsPanel.classList.remove("show");
+  notificationsBackdrop.classList.remove("show");
+
+  notificationsPanel.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
 /* رسالة قصيرة */
 let toastTimer;
 

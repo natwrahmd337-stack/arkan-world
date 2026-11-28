@@ -776,9 +776,65 @@
   </button>
 
 </div>
-  </header>
+ </header>
 
-  <main>
+<!-- مركز إشعارات أركان -->
+<div class="notifications-backdrop"
+     id="notificationsBackdrop"
+     onclick="closeNotifications()"></div>
+
+<aside class="notifications-panel"
+       id="notificationsPanel"
+       aria-hidden="true">
+
+  <div class="notifications-header">
+    <div>
+      <h2 data-ar="إشعارات أركان" data-en="Arkan Notifications">
+        إشعارات أركان
+      </h2>
+      <p data-ar="تابع آخر التحديثات المتعلقة بحجوزاتك"
+         data-en="Follow the latest updates about your bookings">
+        تابع آخر التحديثات المتعلقة بحجوزاتك
+      </p>
+    </div>
+
+    <button type="button"
+            onclick="closeNotifications()"
+            aria-label="إغلاق الإشعارات">×</button>
+  </div>
+
+  <div class="notifications-toolbar">
+    <span data-ar="آخر الإشعارات" data-en="Recent notifications">
+      آخر الإشعارات
+    </span>
+
+    <button type="button"
+            id="markAllNotificationsRead"
+            data-ar="قراءة الكل"
+            data-en="Mark all read">
+      قراءة الكل
+    </button>
+  </div>
+
+  <div class="notifications-list" id="notificationsList">
+
+    <div class="notifications-empty" id="notificationsEmpty">
+      <span>♧</span>
+      <strong data-ar="لا توجد إشعارات حالياً"
+              data-en="No notifications yet">
+        لا توجد إشعارات حالياً
+      </strong>
+      <p data-ar="ستظهر هنا تحديثات حجوزاتك ورسائل أركان."
+         data-en="Your booking updates and Arkan messages will appear here.">
+        ستظهر هنا تحديثات حجوزاتك ورسائل أركان.
+      </p>
+    </div>
+
+  </div>
+
+</aside>
+
+<main>
     <section class="hero" id="home">
       <div class="hero-slides" id="heroSlides">
         <div class="hero-slide active" id="fallbackSlide"></div>

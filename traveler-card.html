@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101D35">
+  <meta name="description" content="بطاقة تعريف المسافر الرقمية - أركان العالم للسياحة والسفر">
+  <title>بطاقة المسافر | أركان العالم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101D35;
+      --blue: #1B3152;
+      --gold: #D8B66D;
+      --gold-light: #F1E5C9;
+      --white: #F7F8FA;
+      --muted: #AAB5C5;
+      --danger: #C94B55;
+      --success: #3A9B78;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at top right, #263D60 0, transparent 40%),
+        linear-gradient(145deg, #0B1426, var(--navy));
+      color: var(--white);
+      padding: 24px 14px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 470px;
+      margin: auto;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      margin-bottom: 5px;
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      margin: 0;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 2px 0;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .card {
+      background: linear-gradient(155deg, #1B3152, #101D35 75%);
+      border: 1px solid rgba(216,182,109,.65);
+      border-radius: 24px;
+      padding: 23px 19px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(216,182,109,.15);
+      border-radius: 50%;
+      top: -100px;
+      left: -80px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(241,229,201,.18);
+      padding-bottom: 15px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .card-header strong {
+      color: var(--gold-light);
+      font-size: 16px;
+    }
+
+    .card-header span {
+      font-size: 10px;
+      color: var(--gold);
+      border: 1px solid rgba(216,182,109,.5);
+      border-radius: 20px;
+      padding: 5px 10px;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .traveler-name {
+      font-size: 23px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .info {
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(241,229,201,.1);
+      border-radius: 13px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .info small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 3px;
+    }
+
+    .info strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .qr-area {
+      margin: 20px auto 0;
+      background: #fff;
+      border-radius: 17px;
+      padding: 13px;
+      width: 176px;
+      text-align: center;
+    }
+
+    #qr {
+      width: 150px;
+      height: 150px;
+      display: block;
+      margin: auto;
+    }
+
+    .qr-caption {
+      color: #26344A;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 7px;
+    }
+
+    .security-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 10px;
+      margin-top: 13px;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    button {
+      font-family: inherit;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+    }
+
+    .secondary {
+      background: #263D60;
+      color: white;
+      border: 1px solid rgba(216,182,109,.4);
+    }
+
+    .status {
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .status.success {
+      border-color: var(--success);
+      color: #A9E8CD;
+    }
+
+    .status.error {
+      border-color: var(--danger);
+      color: #FFC0C5;
+    }
+
+    .verify-details {
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 19px;
+      line-height: 1.8;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .brand, .actions, .footer, .security-note {
+        display: none !important;
+      }
+
+      .container { max-width: 100%; }
+
+      .card {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="brand">
+      <img src="./arkan-logo.png" alt="شعار أركان العالم"
+           onerror="this.style.display='none'">
+      <h1>أركان العالم للسياحة والسفر</h1>
+      <p>PILLARS OF THE WORLD</p>
+    </div>
+
+    <div id="status" class="status">جارٍ تحميل البطاقة...</div>
+
+    <section id="cardSection" class="card hidden">
+      <div class="card-header">
+        <strong>بطاقة تعريف المسافر</strong>
+        <span>TRAVELER ID</span>
+      </div>
+
+      <div class="section-label">اسم المسافر / TRAVELER NAME</div>
+      <h2 class="traveler-name" id="travelerName">—</h2>
+
+      <div class="info-grid">
+        <div class="info">
+          <small>رقم الحجز / BOOKING</small>
+          <strong id="bookingCode">—</strong>
+        </div>
+        <div class="info">
+          <small>الوجهة / DESTINATION</small>
+          <strong id="destination">—</strong>
+        </div>
+        <div class="info">
+          <small>الرحلة / TRIP</small>
+          <strong id="tripTitle">—</strong>
+        </div>
+        <div class="info">
+          <small>تاريخ المغادرة / DEPARTURE</small>
+          <strong id="departureDate">—</strong>
+        </div>
+      </div>
+
+      <div class="qr-area" id="qrArea">
+        <canvas id="qr" width="300" height="300"></canvas>
+        <div class="qr-caption">امسح الرمز للتحقق من البطاقة</div>
+      </div>
+
+      <p class="security-note">
+        رمز QR مخصص للتحقق الآمن من البطاقة.
+        لا يحتوي على رقم جواز السفر أو بيانات التأشيرة.
+      </p>
+    </section>
+
+    <section id="verifySection" class="card verify-details hidden">
+      <div class="card-header">
+        <strong>التحقق من هوية المسافر</strong>
+        <span>VERIFIED CARD</span>
+      </div>
+
+      <div class="section-label">اسم المسافر / TRAVELER NAME</div>
+      <h2 class="traveler-name" id="verifyName">—</h2>
+
+      <div class="info-grid">
+        <div class="info">
+          <small>رقم الحجز / BOOKING</small>
+          <strong id="verifyBooking">—</strong>
+        </div>
+        <div class="info">
+          <small>الوجهة / DESTINATION</small>
+          <strong id="verifyDestination">—</strong>
+        </div>
+        <div class="info">
+          <small>الرحلة / TRIP</small>
+          <strong id="verifyTrip">—</strong>
+        </div>
+        <div class="info">
+          <small>تاريخ المغادرة / DEPARTURE</small>
+          <strong id="verifyDeparture">—</strong>
+        </div>
+        <div class="info">
+          <small>قائد المجموعة / GROUP LEADER</small>
+          <strong id="leaderName">غير متوفر</strong>
+        </div>
+        <div class="info">
+          <small>هاتف قائد المجموعة / CONTACT</small>
+          <strong id="leaderPhone">غير متوفر</strong>
+        </div>
+      </div>
+
+      <p class="security-note">
+        تم التحقق من صلاحية بطاقة أركان.
+        هذه البطاقة تعريفية وليست وثيقة سفر رسمية.
+      </p>
+    </section>
+
+    <div id="cardActions" class="actions hidden">
+      <button class="primary" id="saveButton">حفظ البطاقة PDF</button>
+      <button class="secondary" id="printButton">طباعة البطاقة</button>
+    </div>
+
+    <div class="footer">
+      نصحبكم في كل رحلة... معكم في كل وجهة
+      <br>
+      بطاقة تعريفية صادرة عن أركان العالم للسياحة والسفر
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+
+  <script>
+    const SUPABASE_URL =
+      "https://pwjntufyeydlbzolmgsi.supabase.co";
+
+    const ANON_KEY = "ضع_هنا_SUPABASE_ANON_KEY";
+
+    const VERIFY_ENDPOINT =
+      `${SUPABASE_URL}/functions/v1/arkan-verify-traveler-card`;
+
+    const statusBox = document.getElementById("status");
+    const cardSection = document.getElementById("cardSection");
+    const verifySection = document.getElementById("verifySection");
+    const cardActions = document.getElementById("cardActions");
+
+    function showStatus(message, type = "") {
+      statusBox.textContent = message;
+      statusBox.className = "status " + type;
+    }
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value || "غير متوفر";
+    }
+
+    function formatDate(value) {
+      if (!value) return "غير محدد";
+
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value;
+
+      return date.toLocaleDateString("ar", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    async function verifyToken(token) {
+      const result = await fetch(VERIFY_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": ANON_KEY
+        },
+        body: JSON.stringify({ token })
+      });
+
+      const data = await result.json();
+
+      if (!result.ok || !data.success || !data.valid) {
+        throw new Error(data.message || "البطاقة غير صالحة.");
+      }
+
+      return data.card;
+    }
+
+    function renderVerifiedCard(data) {
+      cardSection.classList.add("hidden");
+      verifySection.classList.remove("hidden");
+
+      setText("verifyName", data.traveler_name);
+      setText("verifyBooking", data.booking_code);
+      setText("verifyDestination", data.destination);
+      setText("verifyTrip", data.trip_title_ar || data.trip_title_en);
+      setText("verifyDeparture", formatDate(data.departure_at));
+      setText("leaderName", data.group_leader_name);
+      setText("leaderPhone", data.group_leader_phone);
+
+      showStatus("✓ بطاقة أركان صالحة وتم التحقق منها", "success");
+    }
+
+    async function renderTravelerCard(token) {
+      cardSection.classList.remove("hidden");
+      cardActions.classList.remove("hidden");
+
+      setText("travelerName", "بطاقة المسافر");
+      setText("bookingCode", "بطاقة رقمية");
+      setText("destination", "أركان العالم");
+      setText("tripTitle", "بطاقة تعريف");
+      setText("departureDate", "—");
+
+      const verifyUrl = new URL(
+        window.location.origin + window.location.pathname
+      );
+
+      verifyUrl.search = "";
+      verifyUrl.searchParams.set("token", token);
+
+      await QRCode.toCanvas(
+        document.getElementById("qr"),
+        verifyUrl.toString(),
+        {
+          width: 300,
+          margin: 2,
+          errorCorrectionLevel: "H"
+        }
+      );
+
+      showStatus("تم تجهيز رمز التحقق للبطاقة", "success");
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("token");
+
+      if (!token || !/^[a-f0-9]{64}$/i.test(token)) {
+        showStatus("رابط البطاقة غير مكتمل أو غير صحيح.", "error");
+        return;
+      }
+
+      try {
+        // التحقق من الرمز أولاً قبل عرض أي بطاقة
+        const data = await verifyToken(token);
+
+        // صفحة QR تعرض البطاقة العامة بعد التحقق
+        renderVerifiedCard(data);
+      } catch (error) {
+        console.error(error);
+        showStatus(error.message || "تعذر التحقق من البطاقة.", "error");
+      }
+    }
+
+    document.getElementById("printButton").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("saveButton").addEventListener("click", () => {
+      window.print();
+    });
+
+    init();
+  </script>
+</body>
+</html>

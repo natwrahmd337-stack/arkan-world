@@ -1402,70 +1402,7 @@ function addArkanNotification(data) {
   updateNotificationCount();
 }
 
-/* جلب إشعارات حساب المسافر */
-
-async function loadCustomerNotifications() {
-  const list = document.getElementById("notificationsList");
-
-  if (!list || !notificationSupabase) return;
-
-  list.innerHTML = "";
-
-  const loading = document.createElement("div");
-  loading.className = "notifications-empty";
-  loading.textContent = currentLang === "ar"
-    ? "جارٍ تحميل الإشعارات..."
-    : "Loading notifications...";
-
-  list.appendChild(loading);
-
-  try {
-    const { data: userData, error: userError } =
-      await notificationSupabase.auth.getUser();
-
-    if (userError) throw userError;
-
-    if (!userData.user) {
-      showNotificationsEmpty();
-      return;
-    }
-
-    const { data, error } = await notificationSupabase
-      .from("customer_notifications")
-      .select("id,title,message,icon,is_read,created_at")
-      .order("created_at", { ascending: true })
-      .limit(50);
-
-    if (error) throw error;
-
-    list.innerHTML = "";
-
-    if (!data || data.length === 0) {
-      showNotificationsEmpty();
-      return;
-    }
-
-    data.forEach(function(notification) {
-      addArkanNotification(notification);
-    });
-
-    updateNotificationCount();
-
-  } catch (error) {
-    console.error("تعذر تحميل إشعارات أركان:", error);
-
-    list.innerHTML = "";
-
-    const message = document.createElement("div");
-    message.className = "notifications-empty";
-    message.textContent = currentLang === "ar"
-      ? "تعذر تحميل الإشعارات حالياً."
-      : "Unable to load notifications.";
-
-    list.appendChild(message);
-  }
-}
-/* تحديث عداد الإشعارات عند فتح التطبيق */
+/* ===== عدّاد إشعارات أركان ===== */
 
 async function loadUnreadNotificationCount() {
   const badge = document.getElementById("notificationCount");
@@ -1473,8 +1410,10 @@ async function loadUnreadNotificationCount() {
   if (!badge || !notificationSupabase) return;
 
   try {
-    const { data: userData } =
+    const { data: userData, error: userError } =
       await notificationSupabase.auth.getUser();
+
+    if (userError) throw userError;
 
     if (!userData.user) {
       badge.hidden = true;
@@ -1497,7 +1436,9 @@ async function loadUnreadNotificationCount() {
 }
 
 loadUnreadNotificationCount();
-  /* ===== التحديث الفوري لإشعارات أركان ===== */
+
+
+/* ===== التحديث الفوري لإشعارات أركان ===== */
 
 let notificationRealtimeChannel = null;
 
@@ -1512,20 +1453,16 @@ async function subscribeCustomerNotifications() {
 
     const user = userData.user;
 
-    if (!user) {
-      if (notificationRealtimeChannel) {
-        await notificationSupabase.removeChannel(
-          notificationRealtimeChannel
-        );
-        notificationRealtimeChannel = null;
-      }
-      return;
-    }
-
     if (notificationRealtimeChannel) {
       await notificationSupabase.removeChannel(
         notificationRealtimeChannel
       );
+      notificationRealtimeChannel = null;
+    }
+
+    if (!user) {
+      await loadUnreadNotificationCount();
+      return;
     }
 
     notificationRealtimeChannel = notificationSupabase
@@ -1539,50 +1476,42 @@ async function subscribeCustomerNotifications() {
           filter: "user_id=eq." + user.id
         },
         function(payload) {
-      if (payload.eventType === "INSERT") {
-  playArkanNotificationSound();
-  addArkanNotification(payload.new);
-  loadUnreadNotificationCount();
-} else {
-  loadCustomerNotifications();
-  loadUnreadNotificationCount();
-}
+          if (payload.eventType === "INSERT") {
+            playArkanNotificationSound();
+          }
+
+          loadUnreadNotificationCount();
         }
       )
       .subscribe();
 
   } catch (error) {
-    console.error("تعذر تفعيل تحديث الإشعارات الفوري:", error);
+    console.error(
+      "تعذر تفعيل تحديث الإشعارات الفوري:",
+      error
+    );
   }
 }
+
 
 /* تفعيل الاستماع عند فتح التطبيق وتبديل الحساب */
 
 subscribeCustomerNotifications();
 
-notificationSupabase.auth.onAuthStateChange(function(event, session) {
-  if (event === "SIGNED_IN" || event === "SIGNED_OUT" ||
-      event === "TOKEN_REFRESHED") {
-    setTimeout(function() {
-      subscribeCustomerNotifications();
-      loadUnreadNotificationCount();
-    }, 0);
-  }
-});
-/* قراءة جميع الإشعارات */
-
-document.getElementById("markAllNotificationsRead")
-  ?.addEventListener("click", async function() {
-
-    const unreadItems = Array.from(
-      document.querySelectorAll(".notification-item.unread")
-    );
-
-    for (const item of unreadItems) {
-      await markNotificationAsRead(item);
+notificationSupabase.auth.onAuthStateChange(
+  function(event, session) {
+    if (
+      event === "SIGNED_IN" ||
+      event === "SIGNED_OUT" ||
+      event === "TOKEN_REFRESHED"
+    ) {
+      setTimeout(function() {
+        subscribeCustomerNotifications();
+        loadUnreadNotificationCount();
+      }, 0);
     }
-
-  });
+  }
+);
 /* إعدادات صوت إشعارات أركان */
 
 let arkanNotificationSoundEnabled =

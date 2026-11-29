@@ -1266,10 +1266,9 @@ drawerCloseButton.addEventListener("click", function(event) {
 drawerBackdrop.addEventListener("click", closeDrawer);
 
 document.addEventListener("keydown", function(event) {
-if (event.key === "Escape") {
-  closeDrawer();
-  closeNotifications();
-}
+  if (event.key === "Escape") {
+    closeDrawer();
+  }
 });
 
 drawerElement.querySelectorAll("a").forEach(link => {

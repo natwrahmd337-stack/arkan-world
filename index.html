@@ -141,8 +141,15 @@
 }
 
 .notification-bell {
-  display:block;
-  line-height:1;
+  display: block;
+  line-height: 1;
+  font-size: 21px;
+  filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.25));
+  transition: transform 0.2s ease;
+}
+
+.notification-btn:active .notification-bell {
+  transform: scale(0.88);
 }
 
 .notification-count {

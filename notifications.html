@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092b28">
+<title>إشعارات أركان | أركان العالم</title>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+
+<style>
+:root {
+  --bg:#092b28;
+  --bg2:#103b35;
+  --surface:#17483f;
+  --gold:#d8bd78;
+  --gold-light:#f0dba4;
+  --white:#f5f5ee;
+  --muted:#a8bcb4;
+  --line:#ffffff1c;
+  --shadow:0 18px 55px #00000035;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:"Cairo",sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 50% -10%,#28685b55,transparent 45%),
+    linear-gradient(180deg,#092b28,#103b35 55%,#092b28);
+}
+
+button,a { font:inherit; }
+button { cursor:pointer; }
+a { color:inherit;text-decoration:none; }
+
+.app-shell {
+  width:min(100%,760px);
+  min-height:100vh;
+  margin:auto;
+  padding-bottom:35px;
+  border-inline:1px solid #ffffff12;
+  background:linear-gradient(180deg,#103b35aa,#092b28dd);
+  box-shadow:0 0 70px #0003;
+}
+
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:10;
+  min-height:82px;
+  padding:12px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:#092b28ed;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.brand-mark {
+  width:46px;
+  height:46px;
+  border:1px solid #d8bd7870;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  color:var(--gold-light);
+  font-size:23px;
+  font-weight:900;
+  background:linear-gradient(145deg,#d8bd7822,#42817733);
+}
+
+.brand-name {
+  font-size:15px;
+  font-weight:900;
+}
+
+.brand-sub {
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+.back-btn {
+  border:1px solid #d8bd7845;
+  border-radius:12px;
+  padding:9px 13px;
+  color:var(--gold-light);
+  background:#ffffff08;
+  font-size:11px;
+  font-weight:800;
+}
+
+.container {
+  padding:25px 20px 35px;
+}
+
+.page-heading {
+  padding:22px;
+  border:1px solid #d8bd7840;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 90% 10%,#d8bd781b,transparent 38%),
+    linear-gradient(135deg,#17483f,#10352f);
+  box-shadow:var(--shadow);
+}
+
+.heading-icon {
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  color:var(--gold-light);
+  font-size:27px;
+  background:#d8bd7818;
+  border:1px solid #d8bd7840;
+  margin-bottom:13px;
+}
+
+.page-heading h1 {
+  margin:0;
+  font-size:23px;
+  font-weight:900;
+  color:var(--gold-light);
+}
+
+.page-heading p {
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:22px 2px 15px;
+}
+
+.summary-title {
+  font-size:15px;
+  font-weight:900;
+}
+
+.unread-count {
+  color:var(--gold-light);
+  font-size:11px;
+  font-weight:800;
+}
+
+.toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+.filters {
+  display:flex;
+  gap:7px;
+}
+
+.filter-btn {
+  border:1px solid var(--line);
+  background:#ffffff08;
+  color:var(--muted);
+  border-radius:30px;
+  padding:8px 15px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.filter-btn.active {
+  color:#183b34;
+  background:linear-gradient(135deg,#e5ce91,#c9a85f);
+  border-color:var(--gold);
+}
+
+.mark-all {
+  border:0;
+  background:transparent;
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:800;
+  padding:8px 3px;
+}
+
+.mark-all:disabled {
+  opacity:.4;
+  cursor:default;
+}
+
+.notifications-list {
+  display:grid;
+  gap:11px;
+}
+
+.notification-item {
+  width:100%;
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  text-align:right;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(145deg,#17483f,#10352f);
+  transition:.2s;
+  color:var(--white);
+}
+
+.notification-item.unread {
+  border-color:#d8bd7860;
+  background:linear-gradient(145deg,#1b5147,#123b35);
+}
+
+.notification-item:active {
+  transform:scale(.99);
+}
+
+.notification-icon {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#d8bd7818;
+  border:1px solid #d8bd7835;
+  color:var(--gold-light);
+  font-size:21px;
+}
+
+.notification-content {
+  flex:1;
+  min-width:0;
+}
+
+.notification-content strong {
+  display:block;
+  color:var(--gold-light);
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.notification-content p {
+  margin:0;
+  color:#d2ded8;
+  font-size:11px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+
+.notification-time {
+  display:block;
+  color:#91aaa0;
+  font-size:9px;
+  margin-top:9px;
+  direction:rtl;
+}
+
+.notification-dot {
+  width:8px;
+  height:8px;
+  flex-shrink:0;
+  margin-top:7px;
+  border-radius:50%;
+  background:var(--gold-light);
+}
+
+.notification-item.read .notification-dot {
+  visibility:hidden;
+}
+
+.empty-state {
+  text-align:center;
+  padding:48px 18px;
+  border:1px dashed #ffffff30;
+  border-radius:18px;
+  background:#ffffff05;
+}
+
+.empty-icon {
+  display:block;
+  font-size:39px;
+  margin-bottom:12px;
+  color:var(--gold);
+}
+
+.empty-state strong {
+  display:block;
+  color:var(--gold-light);
+  font-size:14px;
+}
+
+.empty-state p {
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.loading {
+  text-align:center;
+  padding:45px 15px;
+  color:var(--gold-light);
+  font-size:12px;
+}
+
+.spinner {
+  width:32px;
+  height:32px;
+  margin:0 auto 13px;
+  border:3px solid #d8bd7830;
+  border-top-color:var(--gold);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
+.message {
+  display:none;
+  margin-top:15px;
+  padding:12px;
+  border-radius:12px;
+  font-size:11px;
+  line-height:1.9;
+}
+
+.message.error {
+  display:block;
+  color:#ffc2b7;
+  background:#a64c4020;
+  border:1px solid #e9a69a55;
+}
+
+.footer {
+  text-align:center;
+  color:#8fa69c;
+  font-size:10px;
+  line-height:2;
+  padding:25px 10px 10px;
+}
+
+@media(max-width:520px) {
+  .container { padding:18px 13px 25px; }
+  .topbar { padding:10px 14px;min-height:72px; }
+  .page-heading { padding:19px; }
+  .page-heading h1 { font-size:21px; }
+  .notification-item { padding:13px;gap:10px; }
+  .notification-icon { width:39px;height:39px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">أ</div>
+      <div class="brand-name">
+        أركان العالم
+        <span class="brand-sub">TRAVEL & TOURISM</span>
+      </div>
+    </div>
+
+    <a class="back-btn" href="./index.html">← الرئيسية</a>
+  </header>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <div class="heading-icon">♧</div>
+      <h1>مركز إشعارات أركان</h1>
+      <p>
+        تابع تحديثات حجوزاتك وتأشيرتك ورحلاتك ورسائل أركان
+        في مكان واحد.
+      </p>
+    </section>
+
+    <div class="summary">
+      <div class="summary-title">آخر الإشعارات</div>
+      <div class="unread-count" id="unreadCount">غير مقروء: 0</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all" type="button">
+          الكل
+        </button>
+        <button class="filter-btn" data-filter="unread" type="button">
+          غير المقروء
+        </button>
+      </div>
+
+      <button class="mark-all" id="markAllNotificationsRead" type="button">
+        قراءة الكل ✓
+      </button>
+    </div>
+
+    <div id="notificationsList" class="notifications-list">
+      <div class="loading">
+        <div class="spinner"></div>
+        جارٍ تحميل الإشعارات...
+      </div>
+    </div>
+
+    <div id="pageMessage" class="message" role="status"></div>
+
+    <footer class="footer">
+      سفر • سياحة • ثقة
+      <br>
+      نصحبكم في كل رحلة... معكم في كل وجهة
+    </footer>
+
+  </main>
+</div>
+
+<script>
+"use strict";
+
+const db = window.arkanSupabase;
+
+const list = document.getElementById("notificationsList");
+const unreadCount = document.getElementById("unreadCount");
+const markAllButton = document.getElementById("markAllNotificationsRead");
+const pageMessage = document.getElementById("pageMessage");
+
+let allNotifications = [];
+let currentFilter = "all";
+let currentUserId = null;
+let notificationChannel = null;
+
+function showMessage(message, type = "error") {
+  pageMessage.textContent = message;
+  pageMessage.className = "message " + type;
+}
+
+function updateUnreadCount() {
+  const count = allNotifications.filter(item => !item.is_read).length;
+  unreadCount.textContent = "غير مقروء: " + count;
+  markAllButton.disabled = count === 0;
+}
+
+function formatNotificationDate(value) {
+  if (!value) return "";
+
+  return new Date(value).toLocaleString("ar", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
+function renderNotifications() {
+  list.innerHTML = "";
+
+  const visible = allNotifications.filter(item => {
+    return currentFilter === "all" || !item.is_read;
+  });
+
+  if (!visible.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+
+    const icon = document.createElement("span");
+    icon.className = "empty-icon";
+    icon.textContent = "♧";
+
+    const title = document.createElement("strong");
+    title.textContent = currentFilter === "unread"
+      ? "لا توجد إشعارات غير مقروءة"
+      : "لا توجد إشعارات حالياً";
+
+    const description = document.createElement("p");
+    description.textContent =
+      "ستظهر هنا تحديثات حجوزاتك ورحلاتك ورسائل أركان.";
+
+    empty.append(icon, title, description);
+    list.appendChild(empty);
+
+    updateUnreadCount();
+    return;
+  }
+
+  visible.forEach(notification => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className =
+      "notification-item " +
+      (notification.is_read ? "read" : "unread");
+
+    const icon = document.createElement("span");
+    icon.className = "notification-icon";
+    icon.textContent = notification.icon || "🔔";
+
+    const content = document.createElement("span");
+    content.className = "notification-content";
+
+    const title = document.createElement("strong");
+    title.textContent = notification.title || "إشعار جديد";
+
+    const message = document.createElement("p");
+    message.textContent = notification.message || "";
+
+    const time = document.createElement("span");
+    time.className = "notification-time";
+    time.textContent = formatNotificationDate(notification.created_at);
+
+    content.append(title, message, time);
+
+    const dot = document.createElement("span");
+    dot.className = "notification-dot";
+
+    item.append(icon, content, dot);
+
+    item.addEventListener("click", async () => {
+      await markNotificationAsRead(notification.id);
+    });
+
+    list.appendChild(item);
+  });
+
+  updateUnreadCount();
+}
+
+async function loadNotifications() {
+  if (!db) {
+    list.innerHTML = "";
+    showMessage("تعذر الاتصال بخدمة أركان. تحقق من ملف config.js.");
+    return;
+  }
+
+  list.innerHTML =
+    '<div class="loading"><div class="spinner"></div>جارٍ تحميل الإشعارات...</div>';
+
+  try {
+    const { data: userData, error: userError } =
+      await db.auth.getUser();
+
+    if (userError) throw userError;
+
+    if (!userData.user) {
+      window.location.replace("./traveler-login.html");
+      return;
+    }
+
+    currentUserId = userData.user.id;
+
+    const { data, error } = await db
+      .from("customer_notifications")
+      .select("id,user_id,title,message,icon,is_read,created_at,notification_type,booking_id")
+      .eq("user_id", currentUserId)
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) throw error;
+
+    allNotifications = data || [];
+    renderNotifications();
+
+    subscribeToNotifications();
+
+  } catch (error) {
+    console.error("Arkan notifications error:", error);
+    list.innerHTML = "";
+    showMessage("تعذر تحميل الإشعارات حالياً. حاول تحديث الصفحة.");
+  }
+}
+
+async function markNotificationAsRead(notificationId) {
+  const notification = allNotifications.find(
+    item => item.id === notificationId
+  );
+
+  if (!notification || notification.is_read) return;
+
+  try {
+    const { error } = await db.rpc(
+      "mark_customer_notification_read",
+      { p_notification_id: notificationId }
+    );
+
+    if (error) throw error;
+
+    notification.is_read = true;
+    renderNotifications();
+
+  } catch (error) {
+    console.error("Mark notification read error:", error);
+    showMessage("تعذر تحديث حالة الإشعار.");
+  }
+}
+
+markAllButton.addEventListener("click", async () => {
+  const unread = allNotifications.filter(item => !item.is_read);
+
+  if (!unread.length) return;
+
+  markAllButton.disabled = true;
+
+  for (const notification of unread) {
+    try {
+      const { error } = await db.rpc(
+        "mark_customer_notification_read",
+        { p_notification_id: notification.id }
+      );
+
+      if (!error) {
+        notification.is_read = true;
+      }
+    } catch (error) {
+      console.error("Mark all read error:", error);
+    }
+  }
+
+  renderNotifications();
+});
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll(".filter-btn").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderNotifications();
+  });
+});
+
+function subscribeToNotifications() {
+  if (!currentUserId || notificationChannel) return;
+
+  notificationChannel = db
+    .channel("arkan-notifications-page-" + currentUserId)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "customer_notifications",
+        filter: "user_id=eq." + currentUserId
+      },
+      async () => {
+        await refreshNotifications();
+      }
+    )
+    .subscribe();
+}
+
+async function refreshNotifications() {
+  if (!currentUserId) return;
+
+  const { data, error } = await db
+    .from("customer_notifications")
+    .select("id,user_id,title,message,icon,is_read,created_at,notification_type,booking_id")
+    .eq("user_id", currentUserId)
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error("Refresh notifications error:", error);
+    return;
+  }
+
+  allNotifications = data || [];
+  renderNotifications();
+}
+
+window.addEventListener("beforeunload", () => {
+  if (notificationChannel && db) {
+    db.removeChannel(notificationChannel);
+  }
+});
+
+loadNotifications();
+</script>
+
+</body>
+</html>

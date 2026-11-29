@@ -1275,29 +1275,10 @@ if (event.key === "Escape") {
 drawerElement.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", closeDrawer);
 });
-/* مركز إشعارات أركان - صفحة مستقلة */
-
-const notificationsPanel =
-  document.getElementById("notificationsPanel");
-
-const notificationsBackdrop =
-  document.getElementById("notificationsBackdrop");
+/* الانتقال إلى مركز إشعارات أركان المستقل */
 
 function openNotifications() {
   window.location.href = "./notifications.html";
-}
-
-function closeNotifications() {
-  if (notificationsPanel) {
-    notificationsPanel.classList.remove("show");
-    notificationsPanel.setAttribute("aria-hidden", "true");
-  }
-
-  if (notificationsBackdrop) {
-    notificationsBackdrop.classList.remove("show");
-  }
-
-  document.body.style.overflow = "";
 }
 /* ===== مركز إشعارات أركان المرتبط بـ Supabase ===== */
 

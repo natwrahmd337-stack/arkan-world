@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b2928">
+  <meta name="theme-color" content="#101D35">
   <meta name="description" content="أركان العالم للسياحة والسفر - نصحبكم في كل رحلة، معكم في كل وجهة">
   <title>أركان العالم | تطبيق السفر والسياحة</title>
 
@@ -20,16 +19,16 @@
 
   <style>
     :root {
-      --deep:#0b2928;
-      --deep2:#103b38;
-      --teal:#428177;
-      --teal-light:#75aa9e;
-      --gold:#d7b66d;
-      --gold-light:#f0d99f;
-      --cream:#f7f5ef;
-      --white:#fff;
-      --muted:#a9bfba;
-      --shadow:0 18px 55px rgba(0,0,0,.22);
+      --deep:#101D35;
+      --deep2:#1B3152;
+      --teal:#1B3152;
+      --teal-light:#F1E5C9;
+      --gold:#D8B66D;
+      --gold-light:#F1E5C9;
+      --cream:#F7F8FA;
+      --white:#F7F8FA;
+      --muted:rgba(247,248,250,.68);
+      --shadow:0 18px 55px rgba(0,0,0,.30);
     }
 
     * { box-sizing:border-box; }
@@ -44,8 +43,8 @@
       font-family:"Cairo",sans-serif;
       color:var(--white);
       background:
-        radial-gradient(circle at 80% 0%,rgba(66,129,119,.22),transparent 30%),
-        linear-gradient(180deg,#0b2928 0%,#102f2d 55%,#0b2928 100%);
+        radial-gradient(circle at 80% 0%,rgba(216,182,109,.12),transparent 30%),
+        linear-gradient(180deg,#101D35 0%,#142744 55%,#101D35 100%);
       min-height:100vh;
       overflow-x:hidden;
     }
@@ -73,8 +72,8 @@
       padding:0 20px;
       position:relative;
       z-index:20;
-      background:rgba(9,34,33,.72);
-      border-bottom:1px solid rgba(215,182,109,.16);
+      background:rgba(16,29,53,.88);
+      border-bottom:1px solid rgba(216,182,109,.16);
       backdrop-filter:blur(18px);
     }
 
@@ -88,14 +87,14 @@
     .brand-mark {
       width:43px;
       height:43px;
-      border:1px solid rgba(215,182,109,.6);
+      border:1px solid rgba(216,182,109,.6);
       border-radius:14px;
       display:grid;
       place-items:center;
       color:var(--gold-light);
       font-size:23px;
       font-weight:900;
-      background:linear-gradient(145deg,rgba(215,182,109,.17),rgba(66,129,119,.2));
+      background:linear-gradient(145deg,rgba(216,182,109,.17),rgba(27,49,82,.3));
       box-shadow:0 5px 18px rgba(0,0,0,.15);
     }
 
@@ -129,64 +128,66 @@
     }
 
     .icon-btn:active { transform:scale(.96); }
-/* زر الإشعارات */
-.icon-btn.notification-btn {
-  position:relative;
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  color:var(--gold-light);
-  font-size:22px;
-  cursor:pointer;
-}
 
-.notification-bell {
-  display: block;
-  line-height: 1;
-  font-size: 21px;
-  filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.25));
-  transition: transform 0.2s ease;
-}
+    /* زر الإشعارات */
+    .icon-btn.notification-btn {
+      position:relative;
+      width:42px;
+      height:42px;
+      border-radius:13px;
+      color:var(--gold-light);
+      font-size:22px;
+      cursor:pointer;
+    }
 
-.notification-btn:active .notification-bell {
-  transform: scale(0.88);
-}
+    .notification-bell {
+      display:block;
+      line-height:1;
+      font-size:21px;
+      filter:drop-shadow(0 0 3px rgba(216,182,109,.25));
+      transition:transform .2s ease;
+    }
 
-.notification-count {
-  position:absolute;
-  top:-5px;
-  inset-inline-end:-5px;
-  min-width:17px;
-  height:17px;
-  padding:0 4px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:20px;
-  background:#b93636;
-  color:#fff;
-  border:2px solid #103b38;
-  font-size:9px;
-  font-weight:900;
-  line-height:1;
-}
+    .notification-btn:active .notification-bell {
+      transform:scale(.88);
+    }
 
-.notification-count[hidden] {
-  display:none !important;
-}
+    .notification-count {
+      position:absolute;
+      top:-5px;
+      inset-inline-end:-5px;
+      min-width:17px;
+      height:17px;
+      padding:0 4px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:20px;
+      background:#b93636;
+      color:#fff;
+      border:2px solid #101D35;
+      font-size:9px;
+      font-weight:900;
+      line-height:1;
+    }
 
-.notification-btn:active {
-  transform:scale(.94);
-}
+    .notification-count[hidden] {
+      display:none !important;
+    }
+
+    .notification-btn:active {
+      transform:scale(.94);
+    }
+
     .hero {
       margin:18px 16px 0;
       height:360px;
       position:relative;
       overflow:hidden;
       border-radius:27px;
-      border:1px solid rgba(215,182,109,.38);
+      border:1px solid rgba(216,182,109,.38);
       box-shadow:var(--shadow);
-      background:#173d39;
+      background:#1B3152;
     }
 
     .hero-slides,.hero-slide { position:absolute;inset:0; }
@@ -205,8 +206,8 @@
       position:absolute;
       inset:0;
       background:
-        linear-gradient(0deg,rgba(5,23,22,.94) 0%,rgba(5,23,22,.56) 40%,rgba(5,23,22,.06) 100%),
-        linear-gradient(90deg,rgba(5,23,22,.12),transparent);
+        linear-gradient(0deg,rgba(5,12,26,.94) 0%,rgba(5,12,26,.56) 40%,rgba(5,12,26,.06) 100%),
+        linear-gradient(90deg,rgba(5,12,26,.12),transparent);
       z-index:1;
     }
 
@@ -247,13 +248,13 @@
       gap:9px;
       margin-top:18px;
       background:linear-gradient(135deg,var(--gold-light),var(--gold));
-      color:#25352d;
+      color:#101D35;
       border:0;
       border-radius:13px;
       padding:10px 18px;
       font-size:12px;
       font-weight:900;
-      box-shadow:0 8px 25px rgba(215,182,109,.2);
+      box-shadow:0 8px 25px rgba(216,182,109,.2);
     }
 
     .hero-indicators {
@@ -314,8 +315,8 @@
       margin:20px 16px 0;
       padding:17px;
       border-radius:21px;
-      border:1px solid rgba(215,182,109,.24);
-      background:linear-gradient(135deg,rgba(66,129,119,.22),rgba(255,255,255,.035));
+      border:1px solid rgba(216,182,109,.24);
+      background:linear-gradient(135deg,rgba(27,49,82,.88),rgba(255,255,255,.035));
       display:grid;
       grid-template-columns:1fr auto;
       align-items:center;
@@ -340,13 +341,13 @@
     .clock-decoration {
       width:49px;
       height:49px;
-      border:1px solid rgba(215,182,109,.45);
+      border:1px solid rgba(216,182,109,.45);
       color:var(--gold);
       display:grid;
       place-items:center;
       border-radius:17px;
       font-size:23px;
-      background:rgba(215,182,109,.08);
+      background:rgba(216,182,109,.08);
     }
 
     .weather-card {
@@ -387,7 +388,7 @@
       padding:16px 14px;
       border-radius:19px;
       border:1px solid rgba(255,255,255,.09);
-      background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+      background:linear-gradient(145deg,rgba(27,49,82,.72),rgba(255,255,255,.025));
       transition:.2s;
       display:flex;
       flex-direction:column;
@@ -402,10 +403,10 @@
       display:grid;
       place-items:center;
       border-radius:14px;
-      background:rgba(215,182,109,.12);
+      background:rgba(216,182,109,.12);
       color:var(--gold-light);
       font-size:21px;
-      border:1px solid rgba(215,182,109,.18);
+      border:1px solid rgba(216,182,109,.18);
     }
 
     .service-card h3 { margin:12px 0 2px;font-size:13px;font-weight:800; }
@@ -415,8 +416,8 @@
       margin:27px 16px 0;
       padding:21px;
       border-radius:23px;
-      background:linear-gradient(120deg,#24574f,#428177);
-      border:1px solid rgba(215,182,109,.42);
+      background:linear-gradient(120deg,#1B3152,#263F65);
+      border:1px solid rgba(216,182,109,.42);
       position:relative;
       overflow:hidden;
     }
@@ -451,7 +452,7 @@
       margin-top:15px;
       border-radius:11px;
       background:var(--gold-light);
-      color:#263b32;
+      color:#101D35;
       padding:9px 16px;
       font-size:11px;
       font-weight:900;
@@ -491,7 +492,7 @@
     .contact-card {
       margin:27px 16px 0;
       padding:18px;
-      border:1px solid rgba(215,182,109,.2);
+      border:1px solid rgba(216,182,109,.2);
       border-radius:20px;
       background:rgba(255,255,255,.035);
     }
@@ -502,7 +503,7 @@
     .contact-links { display:flex;flex-wrap:wrap;gap:9px;margin-top:13px; }
 
     .contact-links a {
-      border:1px solid rgba(215,182,109,.32);
+      border:1px solid rgba(216,182,109,.32);
       color:var(--gold-light);
       border-radius:11px;
       padding:8px 13px;
@@ -517,56 +518,57 @@
       padding:25px 15px 12px;
     }
 
-   .bottom-nav {
-  position:fixed;
-  z-index:25;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(100%,620px);
-  padding:9px 10px calc(9px + env(safe-area-inset-bottom));
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  align-items:end;
-  background:rgba(8,31,30,.96);
-  border-top:1px solid rgba(215,182,109,.2);
-  backdrop-filter:blur(18px);
-}
+    .bottom-nav {
+      position:fixed;
+      z-index:25;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(100%,620px);
+      padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      align-items:end;
+      background:rgba(16,29,53,.97);
+      border-top:1px solid rgba(216,182,109,.2);
+      backdrop-filter:blur(18px);
+    }
 
-.bottom-nav a {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  color:rgba(255,255,255,.56);
-  font-size:9px;
-  font-weight:700;
-  text-decoration:none;
-  min-height:43px;
-}
+    .bottom-nav a {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:3px;
+      color:rgba(255,255,255,.56);
+      font-size:9px;
+      font-weight:700;
+      text-decoration:none;
+      min-height:43px;
+    }
 
-.bottom-nav a span:first-child {
-  font-size:19px;
-  line-height:1.4;
-}
+    .bottom-nav a span:first-child {
+      font-size:19px;
+      line-height:1.4;
+    }
 
-.bottom-nav a.active {
-  color:var(--gold-light);
-}
+    .bottom-nav a.active {
+      color:var(--gold-light);
+    }
 
-.bottom-nav a.home-main {
-  color:#fff;
-  background:linear-gradient(145deg,#b99a5b,#92713c);
-  border-radius:15px;
-  min-height:54px;
-  margin-top:-17px;
-  box-shadow:0 4px 15px rgba(185,154,91,.3);
-}
+    .bottom-nav a.home-main {
+      color:#101D35;
+      background:linear-gradient(145deg,#F1E5C9,#D8B66D);
+      border-radius:15px;
+      min-height:54px;
+      margin-top:-17px;
+      box-shadow:0 4px 15px rgba(216,182,109,.3);
+    }
 
-.bottom-nav a.home-main span:first-child {
-  font-size:24px;
-}
+    .bottom-nav a.home-main span:first-child {
+      font-size:24px;
+    }
+
     .drawer-backdrop {
       position:fixed;
       z-index:39;
@@ -592,8 +594,8 @@
       inset-inline-end:0;
       width:min(84%,350px);
       padding:25px 19px;
-      background:linear-gradient(180deg,#103b38,#091f1e);
-      border-inline-start:1px solid rgba(215,182,109,.25);
+      background:linear-gradient(180deg,#1B3152,#101D35);
+      border-inline-start:1px solid rgba(216,182,109,.25);
       transform:translateX(110%);
       transition:transform .3s ease;
       overflow-y:auto;
@@ -668,7 +670,7 @@
     }
 
     .drawer-links a:active,.drawer-links button:active {
-      background:rgba(215,182,109,.12);
+      background:rgba(216,182,109,.12);
     }
 
     .drawer-note {
@@ -676,7 +678,7 @@
       padding:14px;
       border-radius:14px;
       color:var(--muted);
-      background:rgba(215,182,109,.07);
+      background:rgba(216,182,109,.07);
       font-size:10px;
       line-height:1.9;
     }
@@ -687,8 +689,8 @@
       bottom:90px;
       left:50%;
       transform:translate(-50%,15px);
-      background:#f4e3b7;
-      color:#20372f;
+      background:#F1E5C9;
+      color:#101D35;
       padding:11px 17px;
       border-radius:12px;
       font-size:11px;
@@ -707,7 +709,7 @@
     @media (min-width:621px) {
       body { padding:20px 0; }
       .app-shell {
-        border:1px solid rgba(215,182,109,.17);
+        border:1px solid rgba(216,182,109,.17);
         border-radius:28px;
         min-height:calc(100vh - 40px);
         box-shadow:0 20px 90px rgba(0,0,0,.3);
@@ -720,30 +722,28 @@
       .hero h1 { font-size:25px; }
       .brand-name { font-size:13px; }
     }
-  
-/* بوابة الحجز المدمجة داخل تطبيق أركان */
-.booking-portal-section{margin:24px 16px 0;scroll-margin-top:18px}
-.booking-portal-heading{padding:0 4px 14px;text-align:right}
-.booking-portal-heading .eyebrow{color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:1px}
-.booking-portal-heading h2{margin:5px 0;color:var(--cream);font-size:19px;font-weight:900}
-.booking-portal-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
-.booking-portal-frame-wrap{overflow:hidden;border:1px solid rgba(215,182,109,.38);border-radius:22px;background:#f5f8f5;box-shadow:0 16px 42px rgba(0,0,0,.24)}
-#bookingFrame{display:block;width:100%;height:min(86vh,920px);min-height:560px;border:0;background:#f5f8f5}
-@media(max-width:520px){.booking-portal-section{margin-inline:10px}.booking-portal-frame-wrap{border-radius:17px}#bookingFrame{height:82vh;min-height:540px}}
 
-  /* ===== SINGLE APP MENU + BOOKING BACK CONTROL ===== */
-.top-actions{gap:10px}
-.icon-btn.menu-trigger{width:46px;height:46px;border-radius:15px;border:1px solid rgba(215,182,109,.58);background:linear-gradient(145deg,rgba(215,182,109,.22),rgba(66,129,119,.22));color:var(--gold-light);box-shadow:0 7px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .22s ease,background .22s ease,border-color .22s ease}
-.icon-btn.menu-trigger:hover{transform:translateY(-2px);border-color:var(--gold-light);background:linear-gradient(145deg,rgba(215,182,109,.32),rgba(66,129,119,.3))}
-.menu-glyph{width:21px;height:17px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
-.menu-glyph i{height:2px;border-radius:5px;background:currentColor;display:block;transition:width .2s ease}
-.menu-glyph i:nth-child(1){width:21px}.menu-glyph i:nth-child(2){width:15px}.menu-glyph i:nth-child(3){width:19px}
-.menu-trigger:hover .menu-glyph i:nth-child(2){width:21px}
-.icon-btn.portal-back-btn{width:auto;min-width:66px;height:43px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(215,182,109,.55);border-radius:14px;background:linear-gradient(135deg,rgba(215,182,109,.2),rgba(66,129,119,.18));color:var(--gold-light);box-shadow:0 5px 16px rgba(0,0,0,.16)}
-.portal-back-btn span{font-size:21px;line-height:1}.portal-back-btn small{font:800 10px "Cairo",sans-serif}.portal-back-btn[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.icon-btn.menu-trigger,.menu-glyph i{transition:none}}
+    /* بوابة الحجز المدمجة داخل تطبيق أركان */
+    .booking-portal-section{margin:24px 16px 0;scroll-margin-top:18px}
+    .booking-portal-heading{padding:0 4px 14px;text-align:right}
+    .booking-portal-heading .eyebrow{color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:1px}
+    .booking-portal-heading h2{margin:5px 0;color:var(--cream);font-size:19px;font-weight:900}
+    .booking-portal-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
+    .booking-portal-frame-wrap{overflow:hidden;border:1px solid rgba(216,182,109,.38);border-radius:22px;background:#F7F8FA;box-shadow:0 16px 42px rgba(0,0,0,.24)}
+    #bookingFrame{display:block;width:100%;height:min(86vh,920px);min-height:560px;border:0;background:#F7F8FA}
+    @media(max-width:520px){.booking-portal-section{margin-inline:10px}.booking-portal-frame-wrap{border-radius:17px}#bookingFrame{height:82vh;min-height:540px}}
 
- 
+    /* ===== SINGLE APP MENU + BOOKING BACK CONTROL ===== */
+    .top-actions{gap:10px}
+    .icon-btn.menu-trigger{width:46px;height:46px;border-radius:15px;border:1px solid rgba(216,182,109,.58);background:linear-gradient(145deg,rgba(216,182,109,.22),rgba(27,49,82,.5));color:var(--gold-light);box-shadow:0 7px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .22s ease,background .22s ease,border-color .22s ease}
+    .icon-btn.menu-trigger:hover{transform:translateY(-2px);border-color:var(--gold-light);background:linear-gradient(145deg,rgba(216,182,109,.32),rgba(27,49,82,.65))}
+    .menu-glyph{width:21px;height:17px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+    .menu-glyph i{height:2px;border-radius:5px;background:currentColor;display:block;transition:width .2s ease}
+    .menu-glyph i:nth-child(1){width:21px}.menu-glyph i:nth-child(2){width:15px}.menu-glyph i:nth-child(3){width:19px}
+    .menu-trigger:hover .menu-glyph i:nth-child(2){width:21px}
+    .icon-btn.portal-back-btn{width:auto;min-width:66px;height:43px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(216,182,109,.55);border-radius:14px;background:linear-gradient(135deg,rgba(216,182,109,.2),rgba(27,49,82,.5));color:var(--gold-light);box-shadow:0 5px 16px rgba(0,0,0,.16)}
+    .portal-back-btn span{font-size:21px;line-height:1}.portal-back-btn small{font:800 10px "Cairo",sans-serif}.portal-back-btn[hidden]{display:none!important}
+    @media(prefers-reduced-motion:reduce){.icon-btn.menu-trigger,.menu-glyph i{transition:none}}
   </style>
 </head>
 
@@ -759,33 +759,34 @@
       </div>
     </div>
 
-<div class="top-actions">
+    <div class="top-actions">
 
-  <button class="icon-btn portal-back-btn" id="portalBackBtn"
-    type="button" onclick="closeBookingPortal()"
-    aria-label="الرجوع للرئيسية" hidden>
-    <span>→</span><small>رجوع</small>
-  </button>
+      <button class="icon-btn portal-back-btn" id="portalBackBtn"
+        type="button" onclick="closeBookingPortal()"
+        aria-label="الرجوع للرئيسية" hidden>
+        <span>→</span><small>رجوع</small>
+      </button>
 
-  <button class="icon-btn notification-btn" id="notificationBtn"
-    type="button" onclick="openNotifications()"
-    aria-label="الإشعارات">
-   <span class="notification-bell">🔔</span>
-    <span class="notification-count" id="notificationCount" hidden>0</span>
-  </button>
+      <button class="icon-btn notification-btn" id="notificationBtn"
+        type="button" onclick="openNotifications()"
+        aria-label="الإشعارات">
+        <span class="notification-bell">🔔</span>
+        <span class="notification-count" id="notificationCount" hidden>0</span>
+      </button>
 
-  <button class="icon-btn lang" type="button"
-    onclick="toggleLang()" aria-label="Change language">EN</button>
+      <button class="icon-btn lang" type="button"
+        onclick="toggleLang()" aria-label="Change language">EN</button>
 
-  <button class="icon-btn menu-trigger" type="button"
-    onclick="openDrawer()" aria-label="فتح قائمة التطبيق"
-    aria-haspopup="true">
-    <span class="menu-glyph"><i></i><i></i><i></i></span>
-  </button>
+      <button class="icon-btn menu-trigger" type="button"
+        onclick="openDrawer()" aria-label="فتح قائمة التطبيق"
+        aria-haspopup="true">
+        <span class="menu-glyph"><i></i><i></i><i></i></span>
+      </button>
 
-</div>
- </header>
-<main>
+    </div>
+  </header>
+
+  <main>
     <section class="hero" id="home">
       <div class="hero-slides" id="heroSlides">
         <div class="hero-slide active" id="fallbackSlide"></div>
@@ -895,7 +896,6 @@
       <a href="#bookingPortal" onclick="openBookingPortal(event)" data-ar="عرض الرحلات والحجز" data-en="View trips & book">عرض الرحلات والحجز</a>
     </section>
 
-
     <section class="booking-portal-section" id="bookingPortal" hidden>
       <div class="booking-portal-heading">
         <div class="eyebrow" data-ar="بوابة أركان للحجوزات" data-en="ARKAN BOOKING PORTAL">بوابة أركان للحجوزات</div>
@@ -980,7 +980,7 @@
 
   <nav class="drawer-links">
     <a href="./index.html"><span>⌂</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
- <a href="./booking.html?embed=1"><span>▣</span><span data-ar="بوابة الحجوزات" data-en="Booking Portal">بوابة الحجوزات</span></a>
+    <a href="./booking.html?embed=1"><span>▣</span><span data-ar="بوابة الحجوزات" data-en="Booking Portal">بوابة الحجوزات</span></a>
     <a href="./trips.html"><span>✈</span><span data-ar="الرحلات السياحية" data-en="Tourist Trips">الرحلات السياحية</span></a>
     <a href="./umrah.html"><span>☪</span><span data-ar="الحج والعمرة" data-en="Hajj & Umrah">الحج والعمرة</span></a>
     <a href="./flights.html"><span>🛫</span><span data-ar="تذاكر الطيران" data-en="Flight Tickets">تذاكر الطيران</span></a>
@@ -990,9 +990,10 @@
     <a href="./traveler-login.html"><span>♙</span><span data-ar="حساب المسافر" data-en="Traveler Account">حساب المسافر</span></a>
     <a href="./about.html"><span>✦</span><span data-ar="من نحن" data-en="About Us">من نحن</span></a>
     <a href="./voices.html">
-  <span>✦</span>
-  <span data-ar="اترك أثراً" data-en="Leave Your Mark">اترك أثراً</span>
-</a><a href="./contact.html"><span>✆</span><span data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span></a>
+      <span>✦</span>
+      <span data-ar="اترك أثراً" data-en="Leave Your Mark">اترك أثراً</span>
+    </a>
+    <a href="./contact.html"><span>✆</span><span data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span></a>
     <a href="./website.html"><span>▣</span><span data-ar="موقع الويب" data-en="Website">موقع الويب</span></a>
     <button type="button" onclick="installApp()"><span>⇩</span><span data-ar="تحميل التطبيق" data-en="Install App">تحميل التطبيق</span></button>
   </nav>
@@ -1061,15 +1062,16 @@ document.addEventListener("keydown", function(event) {
 drawerElement.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", closeDrawer);
 });
-/* الانتقال إلى مركز إشعارات أركان المستقل */
 
+/* الانتقال إلى مركز إشعارات أركان المستقل */
 function openNotifications() {
   window.location.href = "./notifications.html";
 }
+
 /* اتصال Supabase الخاص بإشعارات أركان */
 const notificationSupabase = window.arkanSupabase;
-  /* إعدادات صوت إشعارات أركان */
 
+/* إعدادات صوت إشعارات أركان */
 let arkanNotificationSoundEnabled =
   localStorage.getItem("arkan_notification_sound") !== "false";
 
@@ -1110,6 +1112,7 @@ function playArkanNotificationSound() {
     !arkanAudioReady ||
     !arkanAudioContext
   ) return;
+
   try {
     const oscillator = arkanAudioContext.createOscillator();
     const gain = arkanAudioContext.createGain();
@@ -1146,7 +1149,6 @@ function playArkanNotificationSound() {
   }
 }
 
-
 /* ===== عدّاد إشعارات أركان ===== */
 
 async function loadUnreadNotificationCount() {
@@ -1181,7 +1183,6 @@ async function loadUnreadNotificationCount() {
 }
 
 loadUnreadNotificationCount();
-
 
 /* ===== التحديث الفوري لإشعارات أركان ===== */
 
@@ -1238,9 +1239,7 @@ async function subscribeCustomerNotifications() {
   }
 }
 
-
 /* تفعيل الاستماع عند فتح التطبيق وتبديل الحساب */
-
 subscribeCustomerNotifications();
 
 notificationSupabase.auth.onAuthStateChange(
@@ -1257,8 +1256,6 @@ notificationSupabase.auth.onAuthStateChange(
     }
   }
 );
-
-
 
 /* الساعة والتاريخ */
 function updateLocalClock() {
@@ -1366,6 +1363,7 @@ async function loadWeather(latitude, longitude) {
       "° | Humidity: " + current.relative_humidity_2m +
       "% | Wind: " + current.wind_speed_10m + " km/h"
     );
+
   } catch (error) {
     console.error("Weather error:", error);
     message.textContent = weatherText(
@@ -1572,6 +1570,7 @@ if ("serviceWorker" in navigator) {
     }
   });
 }
+
 /* فتح بوابة الحجوزات كصفحة مستقلة */
 function openBookingPortal(event) {
   if (event) event.preventDefault();
@@ -1581,7 +1580,6 @@ function openBookingPortal(event) {
 function closeBookingPortal() {
   window.location.href = "./index.html";
 }
-
 </script>
 
 </body>

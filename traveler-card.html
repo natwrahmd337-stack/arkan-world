@@ -358,6 +358,11 @@
         </div>
       </div>
 
+      <div class="qr-area">
+        <canvas id="verifyQr" width="300" height="300"></canvas>
+        <div class="qr-caption">امسح الرمز للتحقق من البطاقة</div>
+      </div>
+
       <p class="security-note">
         تم التحقق من صلاحية بطاقة أركان.
         هذه البطاقة تعريفية وليست وثيقة سفر رسمية.
@@ -365,8 +370,8 @@
     </section>
 
     <div id="cardActions" class="actions hidden">
-      <button class="primary" id="saveButton">حفظ البطاقة PDF</button>
-      <button class="secondary" id="printButton">طباعة البطاقة</button>
+      <button class="primary" id="saveButton">حفظ البطاقة صورة</button>
+      <button class="secondary" id="printButton">حفظ PDF / طباعة</button>
     </div>
 
     <div class="footer">
@@ -377,6 +382,7 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <script>
     const SUPABASE_URL =
@@ -434,9 +440,10 @@
   return data.card;
 }
 
-    function renderVerifiedCard(data) {
+    async function renderVerifiedCard(data, token) {
       cardSection.classList.add("hidden");
       verifySection.classList.remove("hidden");
+      cardActions.classList.remove("hidden");
 
       setText("verifyName", data.traveler_name);
       setText("verifyBooking", data.booking_code);
@@ -445,6 +452,15 @@
       setText("verifyDeparture", formatDate(data.departure_at));
       setText("leaderName", data.group_leader_name);
       setText("leaderPhone", data.group_leader_phone);
+
+      const verifyUrl = new URL(window.location.origin + window.location.pathname);
+      verifyUrl.searchParams.set("token", token);
+
+      await QRCode.toCanvas(document.getElementById("verifyQr"), verifyUrl.toString(), {
+        width: 300,
+        margin: 2,
+        errorCorrectionLevel: "H"
+      });
 
       showStatus("✓ بطاقة أركان صالحة وتم التحقق منها", "success");
     }
@@ -493,7 +509,7 @@
         const data = await verifyToken(token);
 
         // صفحة QR تعرض البطاقة العامة بعد التحقق
-        renderVerifiedCard(data);
+        await renderVerifiedCard(data, token);
       } catch (error) {
         console.error(error);
         showStatus(error.message || "تعذر التحقق من البطاقة.", "error");
@@ -504,8 +520,21 @@
       window.print();
     });
 
-    document.getElementById("saveButton").addEventListener("click", () => {
-      window.print();
+    document.getElementById("saveButton").addEventListener("click", async () => {
+      try {
+        const canvas = await html2canvas(verifySection, {
+          backgroundColor: "#101D35",
+          scale: 2,
+          useCORS: true
+        });
+        const link = document.createElement("a");
+        link.download = "arkan-traveler-card.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (error) {
+        console.error(error);
+        showStatus("تعذر حفظ الصورة. استخدم زر حفظ PDF / طباعة.", "error");
+      }
     });
 
     init();

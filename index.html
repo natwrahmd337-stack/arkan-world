@@ -1093,8 +1093,11 @@ document.addEventListener(
 );
 
 function playArkanNotificationSound() {
-if (!arkanNotificationSoundEnabled || !arkanAudioReady || !arkanAudioContext) return;
-
+  if (
+    !arkanNotificationSoundEnabled ||
+    !arkanAudioReady ||
+    !arkanAudioContext
+  ) return;
   try {
     const oscillator = arkanAudioContext.createOscillator();
     const gain = arkanAudioContext.createGain();

@@ -47,18 +47,20 @@
       <div class="agn-head"><div class="agn-brand">أركان العالم<small>PILLARS OF THE WORLD</small></div><button class="agn-close" type="button" aria-label="إغلاق القائمة">×</button></div>
       <a class="agn-link" href="./index.html"><span class="agn-icon">⌂</span>الرئيسية</a>
       <details class="agn-services" open><summary><span class="agn-icon">✈</span>خدمات السفر</summary><div class="agn-sub">
-        <a href="./trips.html">الرحلات السياحية</a><a href="./umrah.html">الحج والعمرة</a><a href="./flights.html">تذاكر الطيران</a><a href="./visas.html">التأشيرات</a><a href="./booking.html">بوابة الحجوزات</a>
+        <a href="./trips.html">الرحلات السياحية</a><a href="./umrah.html">الحج والعمرة</a><a href="./flights.html">تذاكر الطيران</a><a href="./visas.html">التأشيرات</a><a href="./index.html#services">الفنادق</a><a href="./index.html#services">المطارات</a><a href="./booking.html">بوابة الحجوزات</a>
       </div></details>
       <a class="agn-link" href="./traveler-login.html"><span class="agn-icon">♙</span>حساب المسافر</a>
-      <a class="agn-link" href="./website.html"><span class="agn-icon">✦</span>عن أركان</a>
+      <details class="agn-services"><summary><span class="agn-icon">✦</span>عن أركان</summary><div class="agn-sub">
+        <a href="./website.html#about">من نحن</a><a href="./voices.html">اترك أثراً</a><a href="./index.html#contact">تواصل معنا</a><a href="./website.html">موقع الويب</a>
+      </div></details>
       <button class="agn-link agn-install" type="button" style="border:0;background:transparent;text-align:right"><span class="agn-icon">⇩</span>تحميل التطبيق</button>
       <div class="agn-note">سفر • سياحة • ثقة<br>نصحبكم في كل رحلة... معكم في كل وجهة</div>
     </aside>
     <nav class="agn-bottom" aria-label="التنقل الرئيسي">
       <a href="./traveler-login.html"><span class="agn-bottom-icon">♙</span><span>حسابي</span></a>
-      <a href="./booking.html"><span class="agn-bottom-icon">✈</span><span>الخدمات</span></a>
+      <a href="./index.html#services"><span class="agn-bottom-icon">✈</span><span>الخدمات</span></a>
       <a class="agn-home" href="./index.html"><span class="agn-bottom-icon">⌂</span><span>الرئيسية</span></a>
-      <a href="./about.html"><span class="agn-bottom-icon">✦</span><span>عن أركان</span></a>
+      <a href="./website.html#about"><span class="agn-bottom-icon">✦</span><span>عن أركان</span></a>
       <button class="agn-install" type="button"><span class="agn-bottom-icon">⇩</span><span>تحميل</span></button>
     </nav>`;
   document.body.appendChild(root);

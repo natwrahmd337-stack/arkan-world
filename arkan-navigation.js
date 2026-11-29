@@ -36,6 +36,7 @@
   const style=document.createElement("style");style.id="arkanGlobalNavigationStyle";style.textContent=css;document.head.appendChild(style);
 
   document.querySelectorAll(".bottom-nav,.mobile-bottom").forEach(el=>el.remove());
+  document.querySelectorAll(".drawer,.drawer-backdrop").forEach(el=>el.remove());
   document.querySelectorAll(".header-links,.nav-links,.nav-side").forEach(el=>{el.style.display="none";});
   document.querySelectorAll(".arkan-side-menu,.arkan-menu-overlay").forEach(el=>el.remove());
 

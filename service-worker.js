@@ -168,3 +168,64 @@ if (booking) return booking;
     })()
   );
 });
+/* استقبال إشعارات أركان الخارجية */
+
+self.addEventListener("push", event => {
+  let data = {};
+
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (error) {
+    data = {
+      title: "أركان العالم",
+      body: event.data ? event.data.text() : "لديك إشعار جديد"
+    };
+  }
+
+  const title = data.title || "أركان العالم";
+
+  const options = {
+    body: data.body || "لديك تحديث جديد بخصوص رحلتك",
+    icon: "./assets/icon-192.png",
+    badge: "./assets/icon-192.png",
+    dir: "rtl",
+    lang: "ar",
+    data: {
+      url: data.url || "./index.html"
+    },
+    vibrate: [200, 100, 200]
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(title, options)
+  );
+});
+
+/* فتح التطبيق عند الضغط على الإشعار */
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+
+  const targetUrl =
+    new URL(
+      event.notification.data?.url || "./index.html",
+      self.location.origin
+    ).href;
+
+  event.waitUntil(
+    self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then(clients => {
+
+      for (const client of clients) {
+        if (client.url.startsWith(self.location.origin)) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+
+      return self.clients.openWindow(targetUrl);
+    })
+  );
+});

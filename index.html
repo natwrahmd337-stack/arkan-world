@@ -1683,13 +1683,14 @@ async function subscribeCustomerNotifications() {
           filter: "user_id=eq." + user.id
         },
         function(payload) {
-          if (payload.eventType === "INSERT") {
-            addArkanNotification(payload.new);
-            loadUnreadNotificationCount();
-          } else {
-            loadCustomerNotifications();
-            loadUnreadNotificationCount();
-          }
+      if (payload.eventType === "INSERT") {
+  playArkanNotificationSound();
+  addArkanNotification(payload.new);
+  loadUnreadNotificationCount();
+} else {
+  loadCustomerNotifications();
+  loadUnreadNotificationCount();
+}
         }
       )
       .subscribe();

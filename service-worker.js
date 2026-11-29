@@ -1,10 +1,12 @@
-const CACHE_NAME = "arkan-app-v8";
+
+const CACHE_NAME = "arkan-app-v9";
 const IMAGE_CACHE = "arkan-images-v4";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./booking.html",
+  "./notifications.html",
   "./manifest.webmanifest",
   "./config.js",
   "./arkan-logo.png",
@@ -13,6 +15,8 @@ const APP_FILES = [
 ];
 
 const SUPABASE_HOST = "pwjntufyeydlbzolmgsi.supabase.co";
+
+/* تثبيت التطبيق وحفظ ملفاته */
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -27,6 +31,8 @@ self.addEventListener("install", event => {
     })()
   );
 });
+
+/* تفعيل الإصدار الجديد وتنظيف الإصدارات القديمة */
 
 self.addEventListener("activate", event => {
   event.waitUntil(
@@ -51,6 +57,8 @@ self.addEventListener("activate", event => {
   );
 });
 
+/* إدارة طلبات الملفات والصور والصفحات */
+
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -58,7 +66,8 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // تحديث صور أركان من Supabase عند توفر الإنترنت
+  /* تحديث صور أركان من Supabase */
+
   const isSupabaseImage =
     url.hostname === SUPABASE_HOST &&
     url.pathname.includes(
@@ -98,10 +107,12 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // تجاهل الطلبات الخارجية الأخرى
+  /* تجاهل الطلبات الخارجية الأخرى */
+
   if (url.origin !== self.location.origin) return;
 
-  // صفحات التطبيق
+  /* صفحات التطبيق */
+
   if (request.mode === "navigate") {
     event.respondWith(
       (async () => {
@@ -120,13 +131,27 @@ self.addEventListener("fetch", event => {
 
           if (cached) return cached;
 
-      const home = await caches.match("./index.html");
+          const pagePath = url.pathname;
 
-if (home) return home;
+          if (pagePath.endsWith("/notifications.html")) {
+            const notifications = await caches.match(
+              "./notifications.html"
+            );
 
-const booking = await caches.match("./booking.html");
+            if (notifications) return notifications;
+          }
 
-if (booking) return booking;
+          if (pagePath.endsWith("/booking.html")) {
+            const booking = await caches.match(
+              "./booking.html"
+            );
+
+            if (booking) return booking;
+          }
+
+          const home = await caches.match("./index.html");
+
+          if (home) return home;
 
           return new Response(
             "التطبيق غير متاح دون اتصال. افتحه مرة واحدة مع الإنترنت أولاً.",
@@ -144,7 +169,8 @@ if (booking) return booking;
     return;
   }
 
-  // ملفات التطبيق المحلية
+  /* ملفات التطبيق المحلية */
+
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -168,6 +194,7 @@ if (booking) return booking;
     })()
   );
 });
+
 /* استقبال إشعارات أركان الخارجية */
 
 self.addEventListener("push", event => {
@@ -178,7 +205,9 @@ self.addEventListener("push", event => {
   } catch (error) {
     data = {
       title: "أركان العالم",
-      body: event.data ? event.data.text() : "لديك إشعار جديد"
+      body: event.data
+        ? event.data.text()
+        : "لديك إشعار جديد"
     };
   }
 
@@ -191,7 +220,7 @@ self.addEventListener("push", event => {
     dir: "rtl",
     lang: "ar",
     data: {
-      url: data.url || "./index.html"
+      url: data.url || "./notifications.html"
     },
     vibrate: [200, 100, 200]
   };
@@ -206,18 +235,16 @@ self.addEventListener("push", event => {
 self.addEventListener("notificationclick", event => {
   event.notification.close();
 
-  const targetUrl =
-    new URL(
-      event.notification.data?.url || "./index.html",
-      self.location.origin
-    ).href;
+  const targetUrl = new URL(
+    event.notification.data?.url || "./notifications.html",
+    self.location.origin
+  ).href;
 
   event.waitUntil(
     self.clients.matchAll({
       type: "window",
       includeUncontrolled: true
     }).then(clients => {
-
       for (const client of clients) {
         if (client.url.startsWith(self.location.origin)) {
           client.navigate(targetUrl);

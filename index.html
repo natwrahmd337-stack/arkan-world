@@ -1130,56 +1130,7 @@ if (!arkanNotificationSoundEnabled || !arkanAudioReady || !arkanAudioContext) re
     console.warn("تعذر تشغيل صوت الإشعار:", error);
   }
 }
-function addArkanNotification(data) {
-  const list = document.getElementById("notificationsList");
-  if (!list || !data) return;
 
-  const empty = list.querySelector(".notifications-empty");
-  if (empty) empty.remove();
-
-  const item = document.createElement("div");
-  item.className = "notification-item " +
-    (data.is_read ? "read" : "unread");
-
-  item.dataset.notificationId = data.id || "";
-
-  const icon = document.createElement("div");
-  icon.className = "notification-item-icon";
-  icon.textContent = data.icon || "🔔";
-
-  const content = document.createElement("div");
-  content.className = "notification-item-content";
-
-  const title = document.createElement("strong");
-  title.textContent = data.title || "إشعار جديد";
-
-  const message = document.createElement("p");
-  message.textContent = data.message || "";
-
-  const time = document.createElement("span");
-  time.className = "notification-item-time";
-
-  time.textContent = data.created_at
-    ? new Date(data.created_at).toLocaleString(
-        currentLang === "ar" ? "ar" : "en",
-        { dateStyle: "medium", timeStyle: "short" }
-      )
-    : "";
-
-  const dot = document.createElement("span");
-  dot.className = "notification-unread-dot";
-
-  content.append(title, message, time);
-  item.append(icon, content, dot);
-
-  item.addEventListener("click", function() {
-    markNotificationAsRead(item);
-  });
-
-  list.prepend(item);
-
-  updateNotificationCount();
-}
 
 /* ===== عدّاد إشعارات أركان ===== */
 

@@ -1346,7 +1346,7 @@ if (event.key === "Escape") {
 drawerElement.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", closeDrawer);
 });
-/* مركز إشعارات أركان */
+/* مركز إشعارات أركان - صفحة مستقلة */
 
 const notificationsPanel =
   document.getElementById("notificationsPanel");
@@ -1355,24 +1355,21 @@ const notificationsBackdrop =
   document.getElementById("notificationsBackdrop");
 
 function openNotifications() {
-  closeDrawer();
-
-  notificationsPanel.classList.add("show");
-  notificationsBackdrop.classList.add("show");
-
-  notificationsPanel.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  window.location.href = "./notifications.html";
 }
 
 function closeNotifications() {
-  notificationsPanel.classList.remove("show");
-  notificationsBackdrop.classList.remove("show");
+  if (notificationsPanel) {
+    notificationsPanel.classList.remove("show");
+    notificationsPanel.setAttribute("aria-hidden", "true");
+  }
 
-  notificationsPanel.setAttribute("aria-hidden", "true");
+  if (notificationsBackdrop) {
+    notificationsBackdrop.classList.remove("show");
+  }
+
   document.body.style.overflow = "";
 }
-
-
 /* ===== مركز إشعارات أركان المرتبط بـ Supabase ===== */
 
 const notificationSupabase = window.arkanSupabase;

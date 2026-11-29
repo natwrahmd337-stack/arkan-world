@@ -1248,21 +1248,6 @@ let arkanNotificationSoundEnabled =
   localStorage.getItem("arkan_notification_sound") !== "false";
 
 
-document.getElementById("toggleNotificationSound")
-  ?.addEventListener("click", function() {
-
-    arkanNotificationSoundEnabled =
-      !arkanNotificationSoundEnabled;
-
-    localStorage.setItem(
-      "arkan_notification_sound",
-      String(arkanNotificationSoundEnabled)
-    );
-
-    updateNotificationSoundButton();
-  });
-
-updateNotificationSoundButton();
   
 /* تفعيل إشعارات الهاتف وحفظ اشتراك المسافر */
 

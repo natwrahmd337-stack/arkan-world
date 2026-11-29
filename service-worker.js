@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "arkan-app-v9";
+const CACHE_NAME = "arkan-app-v10";
 const IMAGE_CACHE = "arkan-images-v4";
 
 const APP_FILES = [
@@ -9,6 +9,7 @@ const APP_FILES = [
   "./notifications.html",
   "./manifest.webmanifest",
   "./config.js",
+  "./arkan-navigation.js",
   "./arkan-logo.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png"

@@ -1733,7 +1733,42 @@ document.getElementById("markAllNotificationsRead")
     }
 
   });
+/* إعدادات صوت إشعارات أركان */
 
+let arkanNotificationSoundEnabled =
+  localStorage.getItem("arkan_notification_sound") !== "false";
+
+function updateNotificationSoundButton() {
+  const button = document.getElementById("toggleNotificationSound");
+  if (!button) return;
+
+  const isArabic = currentLang === "ar";
+
+  button.textContent = arkanNotificationSoundEnabled
+    ? (isArabic ? "كتم الصوت" : "Mute sound")
+    : (isArabic ? "تشغيل الصوت" : "Enable sound");
+
+  button.setAttribute(
+    "aria-pressed",
+    String(arkanNotificationSoundEnabled)
+  );
+}
+
+document.getElementById("toggleNotificationSound")
+  ?.addEventListener("click", function() {
+
+    arkanNotificationSoundEnabled =
+      !arkanNotificationSoundEnabled;
+
+    localStorage.setItem(
+      "arkan_notification_sound",
+      String(arkanNotificationSoundEnabled)
+    );
+
+    updateNotificationSoundButton();
+  });
+
+updateNotificationSoundButton();
 /* تحميل الإشعارات عند فتح المركز */
 
 document.getElementById("notificationBtn")

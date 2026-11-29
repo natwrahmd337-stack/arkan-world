@@ -1,8 +1,8 @@
 /* ARKAN WORLD — Unified public navigation */
 (function () {
   "use strict";
-  const params = new URLSearchParams(location.search);
-  if (params.get("embed") === "1" || document.documentElement.classList.contains("booking-embed")) return;
+  /* لا تُظهر تنقلاً داخل iframe المضمّن؛ أما صفحة الحجز المفتوحة مباشرة فتأخذ تنقل التطبيق الموحد. */
+  if (window.self !== window.top) return;
   if (document.getElementById("arkanGlobalNavigation")) return;
 
   const css = `
@@ -38,7 +38,8 @@
   document.querySelectorAll(".bottom-nav,.mobile-bottom").forEach(el=>el.remove());
   document.querySelectorAll(".drawer,.drawer-backdrop").forEach(el=>el.remove());
   document.querySelectorAll(".header-links,.nav-links,.nav-side").forEach(el=>{el.style.display="none";});
-  document.querySelectorAll(".arkan-side-menu,.arkan-menu-overlay").forEach(el=>el.remove());
+  /* إزالة أزرار وقوائم التنقل القديمة حتى لا يظهر أكثر من زر أو نظام قائمة. */
+  document.querySelectorAll(".menu-trigger,.menu-toggle,.arkan-side-menu,.arkan-menu-overlay").forEach(el=>el.remove());
 
   const root=document.createElement("div");root.id="arkanGlobalNavigation";
   root.innerHTML=`

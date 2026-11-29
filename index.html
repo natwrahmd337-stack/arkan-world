@@ -1280,73 +1280,8 @@ drawerElement.querySelectorAll("a").forEach(link => {
 function openNotifications() {
   window.location.href = "./notifications.html";
 }
-/* ===== مركز إشعارات أركان المرتبط بـ Supabase ===== */
-
+/* اتصال Supabase الخاص بإشعارات أركان */
 const notificationSupabase = window.arkanSupabase;
-
-function updateNotificationCount() {
-  const count = document.querySelectorAll(
-    ".notification-item.unread"
-  ).length;
-
-  const badge = document.getElementById("notificationCount");
-
-  if (!badge) return;
-
-  badge.textContent = count > 99 ? "99+" : count;
-  badge.hidden = count === 0;
-}
-
-function showNotificationsEmpty() {
-  const list = document.getElementById("notificationsList");
-  if (!list) return;
-
-  list.innerHTML = "";
-
-  const empty = document.createElement("div");
-  empty.className = "notifications-empty";
-
-  const icon = document.createElement("span");
-  icon.textContent = "♧";
-
-  const title = document.createElement("strong");
-  title.textContent = currentLang === "ar"
-    ? "لا توجد إشعارات حالياً"
-    : "No notifications yet";
-
-  const message = document.createElement("p");
-  message.textContent = currentLang === "ar"
-    ? "ستظهر هنا تحديثات حجوزاتك ورسائل أركان."
-    : "Your booking updates and Arkan messages will appear here.";
-
-  empty.append(icon, title, message);
-  list.appendChild(empty);
-
-  updateNotificationCount();
-}
-
-async function markNotificationAsRead(item) {
-  if (!item || !item.classList.contains("unread")) return;
-
-  const notificationId = item.dataset.notificationId;
-
-  if (!notificationId || !notificationSupabase) return;
-
-  const { error } = await notificationSupabase.rpc(
-    "mark_customer_notification_read",
-    { p_notification_id: notificationId }
-  );
-
-  if (error) {
-    console.error("تعذر تحديث حالة الإشعار:", error);
-    return;
-  }
-
-  item.classList.remove("unread");
-  item.classList.add("read");
-
-  updateNotificationCount();
-}
 /* ===== صوت إشعارات أركان ===== */
 
 let arkanAudioContext = null;

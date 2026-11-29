@@ -676,7 +676,7 @@ async function loadNotifications() {
     if (userError) throw userError;
 
     if (!userData.user) {
-      window.location.replace("./traveler-login.html");
+window.location.replace("./traveler-login.html?next=notifications.html");
       return;
     }
 

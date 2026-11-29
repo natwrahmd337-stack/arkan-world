@@ -1061,6 +1061,11 @@ function openNotifications() {
 }
 /* اتصال Supabase الخاص بإشعارات أركان */
 const notificationSupabase = window.arkanSupabase;
+  /* إعدادات صوت إشعارات أركان */
+
+let arkanNotificationSoundEnabled =
+  localStorage.getItem("arkan_notification_sound") !== "false";
+
 /* ===== صوت إشعارات أركان ===== */
 
 let arkanAudioContext = null;
@@ -1245,13 +1250,7 @@ notificationSupabase.auth.onAuthStateChange(
     }
   }
 );
-/* إعدادات صوت إشعارات أركان */
 
-let arkanNotificationSoundEnabled =
-  localStorage.getItem("arkan_notification_sound") !== "false";
-
-
-  
 
 
 /* الساعة والتاريخ */

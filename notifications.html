@@ -214,6 +214,63 @@ a { color:inherit;text-decoration:none; }
   cursor:default;
 }
 
+/* إعدادات إشعارات الهاتف */
+
+.push-card {
+  margin-bottom:17px;
+  padding:16px;
+  border:1px solid #d8bd7845;
+  border-radius:17px;
+  background:linear-gradient(145deg,#17483f,#10352f);
+}
+
+.push-card-info strong {
+  display:block;
+  color:var(--gold-light);
+  font-size:13px;
+  font-weight:900;
+}
+
+.push-card-info p {
+  margin:5px 0 13px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.9;
+}
+
+.push-btn {
+  width:100%;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  padding:11px 14px;
+  color:#183b34;
+  background:linear-gradient(135deg,#e5ce91,#c9a85f);
+  font-size:11px;
+  font-weight:900;
+}
+
+.push-btn:disabled {
+  opacity:.65;
+  cursor:default;
+}
+
+.push-status {
+  margin-top:9px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+
+.push-status.success {
+  color:#a9dfbd;
+}
+
+.push-status.error {
+  color:#ffc2b7;
+}
+
+/* قائمة الإشعارات */
+
 .notifications-list {
   display:grid;
   gap:11px;
@@ -427,6 +484,26 @@ a { color:inherit;text-decoration:none; }
       </button>
     </div>
 
+    <!-- تفعيل إشعارات الهاتف -->
+
+    <section class="push-card">
+      <div class="push-card-info">
+        <strong>إشعارات الهاتف</strong>
+        <p>
+          فعّل الإشعارات لتصلك تحديثات حجوزاتك ورحلاتك
+          حتى عندما لا يكون التطبيق مفتوحاً.
+        </p>
+      </div>
+
+      <button type="button" id="enablePushNotifications" class="push-btn">
+        🔔 تفعيل إشعارات الهاتف
+      </button>
+
+      <div id="pushStatus" class="push-status" aria-live="polite">
+        جارٍ التحقق من حالة الإشعارات...
+      </div>
+    </section>
+
     <div id="notificationsList" class="notifications-list">
       <div class="loading">
         <div class="spinner"></div>
@@ -448,6 +525,8 @@ a { color:inherit;text-decoration:none; }
 <script>
 "use strict";
 
+/* الاتصال بقاعدة بيانات أركان */
+
 const db = window.arkanSupabase;
 
 const list = document.getElementById("notificationsList");
@@ -455,21 +534,41 @@ const unreadCount = document.getElementById("unreadCount");
 const markAllButton = document.getElementById("markAllNotificationsRead");
 const pageMessage = document.getElementById("pageMessage");
 
+const pushButton = document.getElementById("enablePushNotifications");
+const pushStatus = document.getElementById("pushStatus");
+
 let allNotifications = [];
 let currentFilter = "all";
 let currentUserId = null;
 let notificationChannel = null;
+
+/* مفاتيح إشعارات الهاتف */
+
+const ARKAN_VAPID_PUBLIC_KEY =
+  "BHJL7ckNaytgXC-trnAWH52MrXkvA68jieDidG64mhUmmdXxI93ea_20PRA7TF9hZpcVqfBW6lwk3BW88D006Yg";
+
+/* الرسائل */
 
 function showMessage(message, type = "error") {
   pageMessage.textContent = message;
   pageMessage.className = "message " + type;
 }
 
+function setPushStatus(message, type = "") {
+  pushStatus.textContent = message;
+  pushStatus.className = "push-status" + (type ? " " + type : "");
+}
+
+/* عداد الإشعارات */
+
 function updateUnreadCount() {
   const count = allNotifications.filter(item => !item.is_read).length;
+
   unreadCount.textContent = "غير مقروء: " + count;
   markAllButton.disabled = count === 0;
 }
+
+/* تنسيق التاريخ */
 
 function formatNotificationDate(value) {
   if (!value) return "";
@@ -479,6 +578,8 @@ function formatNotificationDate(value) {
     timeStyle: "short"
   });
 }
+
+/* عرض الإشعارات */
 
 function renderNotifications() {
   list.innerHTML = "";
@@ -552,6 +653,8 @@ function renderNotifications() {
   updateUnreadCount();
 }
 
+/* تحميل الإشعارات */
+
 async function loadNotifications() {
   if (!db) {
     list.innerHTML = "";
@@ -596,6 +699,8 @@ async function loadNotifications() {
   }
 }
 
+/* قراءة إشعار واحد */
+
 async function markNotificationAsRead(notificationId) {
   const notification = allNotifications.find(
     item => item.id === notificationId
@@ -619,6 +724,8 @@ async function markNotificationAsRead(notificationId) {
     showMessage("تعذر تحديث حالة الإشعار.");
   }
 }
+
+/* قراءة جميع الإشعارات */
 
 markAllButton.addEventListener("click", async () => {
   const unread = allNotifications.filter(item => !item.is_read);
@@ -645,6 +752,8 @@ markAllButton.addEventListener("click", async () => {
   renderNotifications();
 });
 
+/* تصفية الإشعارات */
+
 document.querySelectorAll(".filter-btn").forEach(button => {
   button.addEventListener("click", () => {
     currentFilter = button.dataset.filter;
@@ -656,6 +765,8 @@ document.querySelectorAll(".filter-btn").forEach(button => {
     renderNotifications();
   });
 });
+
+/* التحديث الفوري */
 
 function subscribeToNotifications() {
   if (!currentUserId || notificationChannel) return;
@@ -696,13 +807,182 @@ async function refreshNotifications() {
   renderNotifications();
 }
 
+/* تحويل مفتاح VAPID */
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = "=".repeat((4 - base64String.length % 4) % 4);
+
+  const base64 = (base64String + padding)
+    .replace(/-/g, "+")
+    .replace(/_/g, "/");
+
+  const rawData = atob(base64);
+
+  return Uint8Array.from(
+    [...rawData].map(char => char.charCodeAt(0))
+  );
+}
+
+/* التحقق من حالة إشعارات الهاتف */
+
+async function checkPushStatus() {
+  if (!("serviceWorker" in navigator) ||
+      !("PushManager" in window) ||
+      !("Notification" in window)) {
+
+    pushButton.disabled = true;
+    pushButton.textContent = "الإشعارات غير مدعومة";
+    setPushStatus("هذا المتصفح لا يدعم إشعارات الهاتف.", "error");
+    return;
+  }
+
+  if (Notification.permission === "denied") {
+    setPushStatus(
+      "إشعارات أركان محظورة من إعدادات المتصفح. يمكنك السماح بها من إعدادات الموقع.",
+      "error"
+    );
+    pushButton.textContent = "الإشعارات محظورة";
+    return;
+  }
+
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    const subscription =
+      await registration.pushManager.getSubscription();
+
+    if (subscription) {
+      pushButton.textContent = "إشعارات الهاتف مفعّلة";
+      setPushStatus(
+        "يوجد اشتراك إشعارات محفوظ على هذا الجهاز.",
+        "success"
+      );
+    } else {
+      pushButton.textContent = "🔔 تفعيل إشعارات الهاتف";
+
+      if (Notification.permission === "granted") {
+        setPushStatus(
+          "إذن الإشعارات متاح. اضغط الزر لإكمال تفعيل الاشتراك."
+        );
+      } else {
+        setPushStatus(
+          "يمكنك تفعيل الإشعارات لتصلك تحديثات أركان."
+        );
+      }
+    }
+
+  } catch (error) {
+    console.error("Push status error:", error);
+    setPushStatus("تعذر التحقق من حالة الإشعارات حالياً.", "error");
+  }
+}
+
+/* تفعيل إشعارات الهاتف وحفظ الاشتراك */
+
+pushButton.addEventListener("click", async function() {
+  const originalText = "🔔 تفعيل إشعارات الهاتف";
+
+  try {
+    if (!db) {
+      throw new Error("Supabase client is unavailable.");
+    }
+
+    if (!("serviceWorker" in navigator) ||
+        !("PushManager" in window) ||
+        !("Notification" in window)) {
+      throw new Error("المتصفح لا يدعم إشعارات الهاتف.");
+    }
+
+    const { data: authData, error: authError } =
+      await db.auth.getUser();
+
+    if (authError) throw authError;
+
+    if (!authData.user) {
+      alert("يرجى تسجيل الدخول إلى حساب المسافر أولاً.");
+      window.location.href = "./traveler-login.html";
+      return;
+    }
+
+    pushButton.disabled = true;
+    pushButton.textContent = "جارٍ تفعيل الإشعارات...";
+    setPushStatus("يرجى الانتظار...");
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      if (permission === "denied") {
+        throw new Error(
+          "لم يتم السماح بالإشعارات. غيّر إذن الإشعارات من إعدادات المتصفح."
+        );
+      }
+
+      throw new Error("لم يتم منح إذن الإشعارات.");
+    }
+
+    const registration = await navigator.serviceWorker.ready;
+
+    let subscription =
+      await registration.pushManager.getSubscription();
+
+    if (!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(
+          ARKAN_VAPID_PUBLIC_KEY
+        )
+      });
+    }
+
+    const subscriptionData = subscription.toJSON();
+
+    const { error: saveError } = await db
+      .from("customer_push_subscriptions")
+      .upsert({
+        user_id: authData.user.id,
+        endpoint: subscription.endpoint,
+        subscription: subscriptionData,
+        is_active: true,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "endpoint"
+      });
+
+    if (saveError) throw saveError;
+
+    pushButton.textContent = "إشعارات الهاتف مفعّلة";
+
+    setPushStatus(
+      "تم حفظ اشتراك هذا الجهاز بإشعارات أركان.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("Arkan push subscription error:", error);
+
+    pushButton.textContent = originalText;
+
+    setPushStatus(
+      error.message || "تعذر تفعيل الإشعارات حالياً.",
+      "error"
+    );
+
+  } finally {
+    pushButton.disabled = false;
+  }
+});
+
+/* تنظيف الاشتراك الفوري عند مغادرة الصفحة */
+
 window.addEventListener("beforeunload", () => {
   if (notificationChannel && db) {
     db.removeChannel(notificationChannel);
   }
 });
 
+/* بدء تحميل الصفحة */
+
 loadNotifications();
+checkPushStatus();
 </script>
 
 </body>

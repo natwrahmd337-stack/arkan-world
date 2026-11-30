@@ -12,8 +12,6 @@ const APP_FILES = [
   "./config.js",
   "./arkan-navigation.js",
   "./assets/arkan-logo.png",
-  "./assets/arkan-app-icon.png",
-  "./assets/arkan-app-icon.png",
   "./assets/arkan-app-icon.png"
 ];
 

@@ -12,3 +12,5 @@
 .arkan-portal-extra button,.arkan-portal-extra a{min-height:34px;padding:5px 9px;border:1px solid rgba(216,182,109,.4);border-radius:9px;background:rgba(255,255,255,.06);color:#F1E5C9;font:700 11px Cairo,Arial,sans-serif;white-space:nowrap;cursor:pointer}
 @media(max-width:600px){.arkan-portal-header{height:58px;min-height:58px;padding:4px 9px;gap:5px}.arkan-portal-back{min-width:40px;width:40px;height:36px;padding:0;border-radius:10px;font-size:0}.arkan-portal-back .arkan-arrow{font-size:21px}.arkan-portal-logo{width:min(35vw,145px);height:47px}.arkan-portal-left{max-width:43%;gap:4px}.arkan-portal-title{font-size:11px;max-width:29vw}.arkan-portal-extra{gap:4px}.arkan-portal-extra button,.arkan-portal-extra a{min-height:30px;padding:4px 6px;font-size:9px}}
 @media(max-width:360px){.arkan-portal-title{font-size:10px;max-width:27vw}.arkan-portal-logo{width:32vw}}
+
+body.booking-embed .arkan-portal-header{display:none!important}

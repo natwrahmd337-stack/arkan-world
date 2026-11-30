@@ -1005,10 +1005,13 @@
 
 <script>
 /* اللغة */
-let currentLang = "ar";
+let currentLang = localStorage.getItem("arkan_language") || "ar";
+document.documentElement.lang = currentLang;
+document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
 
 function toggleLang() {
   currentLang = currentLang === "ar" ? "en" : "ar";
+  localStorage.setItem("arkan_language", currentLang);
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
 

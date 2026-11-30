@@ -78,32 +78,30 @@
       backdrop-filter:blur(18px);
     }
 
-    .brand{display:flex;align-items:center;min-width:0;max-width:210px}
+    .brand{display:flex;align-items:center;min-width:0;max-width:230px;margin-inline-end:auto}
     .brand-name{display:none!important}
-
-    .brand-mark{width:190px;height:58px;flex:0 1 190px;display:flex;align-items:center;justify-content:flex-start;position:relative;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none;animation:arkanLogoFloat 4.8s ease-in-out infinite}
-    .brand-mark img{width:100%;height:100%;display:block;object-fit:contain;object-position:left center;padding:0;filter:drop-shadow(0 2px 5px rgba(216,182,109,.18))}
-    .brand-mark:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-65%;width:25%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);animation:arkanLogoShine 6.5s ease-in-out infinite;pointer-events:none}
-    @keyframes arkanLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-    @keyframes arkanLogoShine{0%,68%{left:-65%}100%{left:140%}}
-    .arkan-splash{position:fixed;inset:0;z-index:10060;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:28px;background:radial-gradient(ellipse at 50% 42%,#29466d 0%,#142744 42%,#101D35 72%,#091426 100%);overflow:hidden;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+    .brand-mark{width:210px;height:62px;flex:0 1 210px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none}
+    .brand-mark img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;padding:0;filter:drop-shadow(0 2px 7px rgba(216,182,109,.22));animation:arkanLogoWrite 5.6s ease-in-out infinite;clip-path:inset(0 0 0 100%)}
+    .brand-mark:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-70%;width:24%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);animation:arkanLogoShine 5.6s ease-in-out infinite;pointer-events:none}
+    @keyframes arkanLogoWrite{0%,5%{clip-path:inset(0 0 0 100%);opacity:.2}43%,62%{clip-path:inset(0 0 0 0);opacity:1}96%,100%{clip-path:inset(0 0 0 100%);opacity:.2}}
+    @keyframes arkanLogoShine{0%,48%{left:-70%;opacity:0}58%{opacity:1}78%,100%{left:145%;opacity:0}}
+    .arkan-splash{position:fixed;inset:0;z-index:10060;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;background:radial-gradient(ellipse at 50% 44%,#29466d 0%,#142744 42%,#101D35 72%,#091426 100%);overflow:hidden;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
     .arkan-splash:before,.arkan-splash:after{content:"";position:absolute;width:72vw;height:72vw;max-width:520px;max-height:520px;border:1px solid rgba(216,182,109,.12);border-radius:50%;animation:splashHalo 8s ease-in-out infinite}
     .arkan-splash:after{width:94vw;height:94vw;max-width:680px;max-height:680px;border-color:rgba(216,182,109,.07);animation-delay:-4s}
     .arkan-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .arkan-splash-emblem{width:112px;height:112px;position:relative;display:grid;place-items:center;border:1px solid rgba(216,182,109,.65);border-radius:32px;box-shadow:0 0 45px rgba(216,182,109,.12),inset 0 0 24px rgba(216,182,109,.08);background:linear-gradient(145deg,rgba(216,182,109,.13),rgba(27,49,82,.25));animation:splashEmblemIn 1.1s cubic-bezier(.2,.8,.2,1) both,splashFloat 4s ease-in-out 1.1s infinite}
-    .splash-orbit{position:absolute;inset:9px;border:1px solid rgba(241,229,201,.42);border-radius:25px;transform:rotate(45deg);animation:splashOrbit 12s linear infinite}
-    .splash-core{font-family:"Cairo",sans-serif;font-size:58px;line-height:1;font-weight:900;color:#F1E5C9;text-shadow:0 3px 18px rgba(216,182,109,.28)}
-    .arkan-splash-title{font-family:"Cairo",sans-serif;font-size:29px;font-weight:900;color:#F7F8FA;letter-spacing:.3px;opacity:0;animation:splashTextIn .8s ease .35s forwards}
-    .arkan-splash-en{font-size:9px;font-weight:700;letter-spacing:3px;color:#D8B66D;opacity:0;animation:splashTextIn .8s ease .52s forwards}
-    .arkan-splash-line{width:74px;height:1px;background:linear-gradient(90deg,transparent,#D8B66D,transparent);margin:7px 0;transform:scaleX(0);animation:splashLineIn .8s ease .7s forwards}
-    .arkan-splash-caption{color:#F1E5C9;font-size:11px;font-weight:700;letter-spacing:.6px;opacity:0;animation:splashTextIn .8s ease .85s forwards}
-    @keyframes splashEmblemIn{from{opacity:0;transform:translateY(20px) scale(.72) rotate(-12deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
-    @keyframes splashFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
-    @keyframes splashOrbit{to{transform:rotate(405deg)}}
+    .splash-plane{position:absolute;left:50%;top:calc(50% + 118px);z-index:2;color:#F1E5C9;font-size:46px;line-height:1;text-shadow:0 0 18px rgba(216,182,109,.55),0 5px 22px rgba(0,0,0,.35);transform:translate(-50%,130px) rotate(-25deg) scale(.72);opacity:0;animation:splashPlaneFlight 1.55s cubic-bezier(.18,.76,.22,1) .12s forwards}
+    .arkan-splash-logo{position:relative;z-index:3;width:min(82vw,430px);height:auto;display:block;opacity:0;transform:translateY(13px) scale(.9);filter:drop-shadow(0 0 22px rgba(216,182,109,.2));animation:splashLogoReveal 1.05s cubic-bezier(.2,.8,.2,1) 1.22s forwards}
+    .arkan-splash-title{font-family:"Cairo",sans-serif;font-size:clamp(22px,6vw,29px);font-weight:900;color:#F7F8FA;letter-spacing:.3px;opacity:0;animation:splashTextIn .75s ease 2.05s forwards}
+    .arkan-splash-en{font-size:9px;font-weight:700;letter-spacing:3px;color:#D8B66D;opacity:0;animation:splashTextIn .75s ease 2.18s forwards}
+    .arkan-splash-line{width:74px;height:1px;background:linear-gradient(90deg,transparent,#D8B66D,transparent);margin:5px 0;transform:scaleX(0);animation:splashLineIn .7s ease 2.32s forwards}
+    .arkan-splash-caption{color:#F1E5C9;font-size:11px;font-weight:700;letter-spacing:.6px;opacity:0;animation:splashTextIn .75s ease 2.42s forwards}
+    @keyframes splashPlaneFlight{0%{opacity:0;transform:translate(-50%,130px) rotate(-25deg) scale(.72)}18%{opacity:1}78%{opacity:1;transform:translate(-50%,-8px) rotate(-7deg) scale(1.08)}100%{opacity:0;transform:translate(-50%,-22px) rotate(0) scale(.88)}}
+    @keyframes splashLogoReveal{0%{opacity:0;transform:translateY(13px) scale(.9);filter:drop-shadow(0 0 0 rgba(216,182,109,0))}65%{opacity:1;transform:translateY(0) scale(1.025);filter:drop-shadow(0 0 28px rgba(216,182,109,.42))}100%{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 16px rgba(216,182,109,.2))}}
     @keyframes splashTextIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
     @keyframes splashLineIn{to{transform:scaleX(1)}}
     @keyframes splashHalo{0%,100%{transform:scale(.94);opacity:.5}50%{transform:scale(1.06);opacity:1}}
-    @media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark:after,.arkan-splash-logo,.arkan-splash-caption{animation:none!important}.arkan-splash{transition:none}}
+    @media(max-width:390px){.brand-mark{width:176px;height:54px;flex-basis:176px}}
+    @media(prefers-reduced-motion:reduce){.brand-mark img,.brand-mark:after,.splash-plane,.arkan-splash-logo,.arkan-splash-title,.arkan-splash-en,.arkan-splash-line,.arkan-splash-caption{animation:none!important;opacity:1;clip-path:none}.arkan-splash{transition:none}}
 
     .brand-name {
       font-size:15px;
@@ -763,7 +761,8 @@
 
 <body>
 <div class="arkan-splash" id="arkanSplash" aria-label="أركان العالم" role="status">
-  <div class="arkan-splash-emblem" aria-hidden="true"><span class="splash-orbit"></span><span class="splash-core">أ</span></div>
+  <span class="splash-plane" aria-hidden="true">✈</span>
+  <img class="arkan-splash-logo" src="./assets/arkan-logo-transparent.png.png" alt="أركان العالم">
   <div class="arkan-splash-title">أركان العالم</div>
   <div class="arkan-splash-en">PILLARS OF THE WORLD</div>
   <div class="arkan-splash-line"></div>
@@ -773,9 +772,8 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-name">
-        <span data-ar="أركان العالم" data-en="Pillars of the World">أركان العالم</span>
-        <span class="brand-sub" data-ar="للسياحة والسفر" data-en="TRAVEL & TOURISM">للسياحة والسفر</span>
+      <div class="brand-mark" aria-label="أركان العالم">
+        <img src="./assets/arkan-logo-transparent.png.png" alt="أركان العالم">
       </div>
     </div>
 
@@ -1659,6 +1657,6 @@ function closeBookingPortal() {
 
 <script src="./arkan-navigation.js"></script>
 
-<script>(function(){const splash=document.getElementById("arkanSplash");if(!splash)return;let shown=false;try{shown=sessionStorage.getItem("arkanSplashShown")==="1"}catch(e){}if(shown){splash.remove();return}try{sessionStorage.setItem("arkanSplashShown","1")}catch(e){}window.setTimeout(()=>{splash.classList.add("is-hidden");window.setTimeout(()=>splash.remove(),800)},2400)})();</script>
+<script>(function(){const splash=document.getElementById("arkanSplash");if(!splash)return;let shown=false;try{shown=sessionStorage.getItem("arkanSplashShown")==="1"}catch(e){}if(shown){splash.remove();return}try{sessionStorage.setItem("arkanSplashShown","1")}catch(e){}window.setTimeout(()=>{splash.classList.add("is-hidden");window.setTimeout(()=>splash.remove(),900)},4600)})();</script>
 </body>
 </html>

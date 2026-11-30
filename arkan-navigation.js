@@ -8,8 +8,9 @@
   const css = `
     #arkanGlobalNavigation{font-family:inherit;direction:rtl}
     #arkanGlobalNavigation *{box-sizing:border-box}
-    .agn-trigger{position:fixed;top:14px;left:14px;z-index:10040;width:46px;height:46px;border:1px solid #D8B66D;border-radius:14px;background:#101D35;color:#F1E5C9;display:grid;place-items:center;font-size:24px;box-shadow:0 7px 22px #101d3530;cursor:pointer}
-    @media(max-width:899px){.agn-trigger{position:static;flex:0 0 42px;width:42px;height:42px;border-radius:13px;margin:0;box-shadow:none} .top-actions{display:flex;align-items:center;gap:8px}}
+    .agn-trigger{position:static;flex:0 0 36px;width:36px;height:36px;border:1px solid #D8B66D;border-radius:11px;background:#101D35;color:#F1E5C9;display:grid;place-items:center;font-size:19px;box-shadow:0 5px 15px #101d3530;cursor:pointer;margin:0}
+    .top-menu{display:flex;align-items:center;justify-content:flex-end;min-width:36px;z-index:3}
+    @media(max-width:899px){.agn-trigger{flex-basis:34px;width:34px;height:34px;border-radius:10px;font-size:18px;box-shadow:none}.top-menu{display:flex;align-items:center;justify-content:flex-end;min-width:34px}.top-actions{display:flex;align-items:center;gap:5px}}
     #arkanGlobalNavigation .agn-backdrop{position:fixed;inset:0;background:#07132699;z-index:10041;opacity:0;visibility:hidden;transition:.22s}
     #arkanGlobalNavigation .agn-drawer{position:fixed;z-index:10042;top:0;right:0;width:min(340px,88vw);height:100dvh;overflow:auto;padding:26px 20px 34px;background:linear-gradient(180deg,#101D35,#1B3152);color:#F7F8FA;transform:translateX(105%);transition:transform .25s ease;box-shadow:-18px 0 45px #0004}
     #arkanGlobalNavigation.agn-open .agn-backdrop{opacity:1;visibility:visible}
@@ -85,9 +86,11 @@
   document.body.appendChild(root);
 
   const trigger=root.querySelector(".agn-trigger");
-  const mobileTopActions=document.querySelector(".top-actions");
-  if(mobileTopActions && window.matchMedia("(max-width:899px)").matches){
-    mobileTopActions.appendChild(trigger);
+  const topMenu=document.querySelector(".top-menu");
+  if(topMenu){topMenu.appendChild(trigger);}
+  else if(window.matchMedia("(max-width:899px)").matches){
+    const header=document.querySelector(".topbar");
+    if(header){header.appendChild(trigger);trigger.style.position="absolute";trigger.style.right="10px";trigger.style.top="50%";trigger.style.transform="translateY(-50%)";}
   }
   const closeBtn=root.querySelector(".agn-close");
   const backdrop=root.querySelector(".agn-backdrop");

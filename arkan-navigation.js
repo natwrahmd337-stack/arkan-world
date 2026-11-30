@@ -29,6 +29,8 @@
     #arkanGlobalNavigation .agn-bottom a,#arkanGlobalNavigation .agn-bottom button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e8edf5;text-decoration:none;background:none;border:0;font:inherit;font-size:10px;font-weight:700;padding:4px 1px;cursor:pointer}
     #arkanGlobalNavigation .agn-bottom .agn-bottom-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#D8B66D;display:block;line-height:1.2}
     #arkanGlobalNavigation .agn-bottom .agn-home{transform:translateY(-7px);background:linear-gradient(145deg,#D8B66D,#F1E5C9);color:#101D35;border-radius:16px;padding:9px 4px;box-shadow:0 4px 14px #0003}
+    #arkanGlobalNavigation .agn-bottom a.agn-active:not(.agn-home){color:#D8B66D;background:#D8B66D12;border-radius:12px}
+    #arkanGlobalNavigation .agn-bottom a.agn-active:not(.agn-home) .agn-bottom-icon{color:#F1E5C9}
     #arkanGlobalNavigation .agn-bottom .agn-home .agn-bottom-icon{color:#101D35;width:24px;height:24px;stroke-width:2}
     body{padding-bottom:76px!important}
     @media(min-width:900px){#arkanGlobalNavigation .agn-bottom{left:50%;right:auto;transform:translateX(-50%);width:min(620px,70vw);border:1px solid #D8B66D55;border-bottom:0;border-radius:18px 18px 0 0}}
@@ -62,12 +64,27 @@
     </aside>
     <nav class="agn-bottom" aria-label="التنقل الرئيسي">
       <a href="./traveler-login.html"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg><span>حسابي</span></a>
-      <a href="./index.html#services"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>الخدمات</span></a>
+      <a href="./index.html#services"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 8-2 3-10 2-1 1 11 5 2c1.5.6 1.5 2.2 0 2.5l-6-1-2 4-1.5.5-.5-5-7 1Z"/></svg><span>الخدمات</span></a>
       <a class="agn-home" href="./index.html"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>الرئيسية</span></a>
-      <a href="./website.html#about"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.5c-1.2 1.4-2.2 1.5-2.2 3.5M12 17.5h.01"/></svg><span>عن أركان</span></a>
+      <a href="./website.html#about"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.7 9.3 21.5 12l-6.8 2.7L12 21.5l-2.7-6.8L2.5 12l6.8-2.7L12 2.5Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg><span>عن أركان</span></a>
       <button class="agn-install" type="button"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v4h14v-4"/></svg><span>تحميل</span></button>
     </nav>`;
   document.body.appendChild(root);
+
+  const currentPath=window.location.pathname.split("/").pop()||"index.html";
+  const isServicesPage=["trips.html","umrah.html","flights.html","visas.html"].includes(currentPath)||
+    (currentPath==="index.html"&&window.location.hash==="#services");
+  const isAccountPage=["traveler-login.html","traveler-portal.html","traveler-card.html"].includes(currentPath);
+  const isAboutPage=["website.html","voices.html"].includes(currentPath);
+  root.querySelectorAll(".agn-bottom a").forEach(link=>{
+    link.classList.remove("agn-home","agn-active");
+    const href=link.getAttribute("href")||"";
+    const active=(isServicesPage&&href==="./index.html#services")||
+      (isAccountPage&&href==="./traveler-login.html")||
+      (isAboutPage&&href==="./website.html#about")||
+      (!isServicesPage&&!isAccountPage&&!isAboutPage&&currentPath==="index.html"&&window.location.hash!=="#services"&&href==="./index.html");
+    if(active){link.classList.add("agn-active");if(href==="./index.html"&&currentPath==="index.html"&&window.location.hash!=="#services")link.classList.add("agn-home");}
+  });
 
   const trigger=root.querySelector(".agn-trigger");
   const mobileTopActions=document.querySelector(".top-actions");

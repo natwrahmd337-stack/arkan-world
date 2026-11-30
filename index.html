@@ -751,15 +751,10 @@
 </head>
 
 <body>
-<div class="arkan-splash" id="arkanSplash" aria-label="أركان العالم" role="status">
-  <img class="arkan-splash-logo" src="./assets/arkan-logo.png" alt="أركان العالم">
-  <div class="arkan-splash-caption">نصحبكم في كل رحلة... معكم في كل وجهة</div>
-</div>
 <div class="app-shell">
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark"><img src="./assets/arkan-logo.png" alt="شعار أركان العالم"></div>
       <div class="brand-name">
         <span data-ar="أركان العالم" data-en="Pillars of the World">أركان العالم</span>
         <span class="brand-sub" data-ar="للسياحة والسفر" data-en="TRAVEL & TOURISM">للسياحة والسفر</span>
@@ -1641,7 +1636,7 @@ function closeBookingPortal() {
 </script>
 
 <script>
-(function(){const splash=document.getElementById("arkanSplash");if(!splash)return;let shown=false;try{shown=sessionStorage.getItem("arkanSplashShown")==="1"}catch(e){}if(shown){splash.remove();return}try{sessionStorage.setItem("arkanSplashShown","1")}catch(e){}window.setTimeout(()=>{splash.classList.add("is-hidden");window.setTimeout(()=>splash.remove(),700)},1900)})();
+
 </script>
 
 <script src="./arkan-navigation.js"></script>

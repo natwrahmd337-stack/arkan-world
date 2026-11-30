@@ -22,9 +22,11 @@ back.addEventListener('click',()=>{if(window.history.length>1)window.history.bac
 const logo=document.createElement('div');logo.className='arkan-portal-logo';
 const img=document.createElement('img');img.src='./assets/arkan-logo-transparent.png.png';img.alt='أركان العالم';logo.appendChild(img);
 const heading=document.createElement('div');heading.className='arkan-portal-title';heading.textContent=title;
+const left=document.createElement('div');left.className='arkan-portal-left';
 const extra=document.createElement('div');extra.className='arkan-portal-extra';
 preserved.forEach(el=>extra.appendChild(el));
-header.append(back,logo,heading,extra);
+left.append(heading,extra);
+header.append(back,logo,left);
 removeSelectors.forEach(selector=>document.querySelectorAll(selector).forEach(node=>node.remove()));
 mount.insertBefore(header,mount.firstChild);
 const link=document.createElement('link');link.rel='stylesheet';link.href='./assets/portal-header.css';document.head.appendChild(link);

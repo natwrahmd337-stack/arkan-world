@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "arkan-app-v19";
+const CACHE_NAME = "arkan-app-v20";
 const IMAGE_CACHE = "arkan-images-v4";
 
 const APP_FILES = [

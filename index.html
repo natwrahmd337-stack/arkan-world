@@ -8,7 +8,8 @@
   <title>أركان العالم | تطبيق السفر والسياحة</title>
 
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" href="./assets/arkan-app-icon.png">
+  <link rel="apple-touch-icon" href="./assets/arkan-app-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,19 +85,18 @@
       min-width:0;
     }
 
-    .brand-mark {
-      width:43px;
-      height:43px;
-      border:1px solid rgba(216,182,109,.6);
-      border-radius:14px;
-      display:grid;
-      place-items:center;
-      color:var(--gold-light);
-      font-size:23px;
-      font-weight:900;
-      background:linear-gradient(145deg,rgba(216,182,109,.17),rgba(27,49,82,.3));
-      box-shadow:0 5px 18px rgba(0,0,0,.15);
-    }
+    .brand-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:14px;background:rgba(216,182,109,.08);border:1px solid rgba(216,182,109,.48);box-shadow:0 5px 18px rgba(0,0,0,.15);animation:arkanLogoFloat 4.8s ease-in-out infinite}
+    .brand-mark img{width:100%;height:100%;display:block;object-fit:contain;padding:3px;filter:drop-shadow(0 2px 5px rgba(216,182,109,.22))}
+    .brand-mark:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-65%;width:38%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);animation:arkanLogoShine 6.5s ease-in-out infinite;pointer-events:none}
+    @keyframes arkanLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+    @keyframes arkanLogoShine{0%,68%{left:-65%}100%{left:140%}}
+    .arkan-splash{position:fixed;inset:0;z-index:10060;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px;background:radial-gradient(circle at 50% 42%,#263f65 0%,#101D35 58%,#091426 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+    .arkan-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .arkan-splash-logo{width:min(62vw,260px);max-height:180px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(216,182,109,.2));animation:arkanSplashEnter 1.15s cubic-bezier(.2,.8,.2,1) both}
+    .arkan-splash-caption{color:#F1E5C9;font-size:11px;font-weight:700;letter-spacing:2px;opacity:0;animation:arkanCaptionEnter .7s ease .45s forwards}
+    @keyframes arkanSplashEnter{from{opacity:0;transform:translateY(18px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes arkanCaptionEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){.brand-mark,.brand-mark:after,.arkan-splash-logo,.arkan-splash-caption{animation:none!important}.arkan-splash{transition:none}}
 
     .brand-name {
       font-size:15px;
@@ -755,11 +755,15 @@
 </head>
 
 <body>
+<div class="arkan-splash" id="arkanSplash" aria-label="أركان العالم" role="status">
+  <img class="arkan-splash-logo" src="./assets/arkan-logo.png" alt="أركان العالم">
+  <div class="arkan-splash-caption">نصحبكم في كل رحلة... معكم في كل وجهة</div>
+</div>
 <div class="app-shell">
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">أ</div>
+      <div class="brand-mark"><img src="./assets/arkan-logo.png" alt="شعار أركان العالم"></div>
       <div class="brand-name">
         <span data-ar="أركان العالم" data-en="Pillars of the World">أركان العالم</span>
         <span class="brand-sub" data-ar="للسياحة والسفر" data-en="TRAVEL & TOURISM">للسياحة والسفر</span>
@@ -1638,6 +1642,10 @@ function openBookingPortal(event) {
 function closeBookingPortal() {
   window.location.href = "./index.html";
 }
+</script>
+
+<script>
+(function(){const splash=document.getElementById("arkanSplash");if(!splash)return;let shown=false;try{shown=sessionStorage.getItem("arkanSplashShown")==="1"}catch(e){}if(shown){splash.remove();return}try{sessionStorage.setItem("arkanSplashShown","1")}catch(e){}window.setTimeout(()=>{splash.classList.add("is-hidden");window.setTimeout(()=>splash.remove(),700)},1900)})();
 </script>
 
 <script src="./arkan-navigation.js"></script>

@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "arkan-app-v20";
+const CACHE_NAME = "arkan-app-v21";
 const IMAGE_CACHE = "arkan-images-v4";
 
 const APP_FILES = [
@@ -11,9 +11,10 @@ const APP_FILES = [
   "./manifest.webmanifest",
   "./config.js",
   "./arkan-navigation.js",
-  "./arkan-logo.png",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./assets/arkan-logo.png",
+  "./assets/arkan-app-icon.png",
+  "./assets/arkan-app-icon.png",
+  "./assets/arkan-app-icon.png"
 ];
 
 const SUPABASE_HOST = "pwjntufyeydlbzolmgsi.supabase.co";
@@ -217,8 +218,8 @@ self.addEventListener("push", event => {
 
   const options = {
     body: data.body || "لديك تحديث جديد بخصوص رحلتك",
-    icon: "./assets/icon-192.png",
-    badge: "./assets/icon-192.png",
+    icon: "./assets/arkan-app-icon.png",
+    badge: "./assets/arkan-app-icon.png",
     dir: "rtl",
     lang: "ar",
     data: {

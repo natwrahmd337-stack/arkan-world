@@ -27,9 +27,9 @@
     #arkanGlobalNavigation .agn-note{margin-top:24px;padding:14px;border:1px solid #D8B66D44;border-radius:13px;color:#d7deea;font-size:11px;line-height:1.9}
     #arkanGlobalNavigation .agn-bottom{position:fixed;z-index:10030;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#101D35;border-top:1px solid #D8B66D66;box-shadow:0 -8px 28px #101d3520}
     #arkanGlobalNavigation .agn-bottom a,#arkanGlobalNavigation .agn-bottom button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e8edf5;text-decoration:none;background:none;border:0;font:inherit;font-size:10px;font-weight:700;padding:4px 1px;cursor:pointer}
-    #arkanGlobalNavigation .agn-bottom .agn-bottom-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#D8B66D;display:block;line-height:1.2}
+    #arkanGlobalNavigation .agn-bottom .agn-bottom-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#D8B66D;display:block;flex:0 0 22px}
     #arkanGlobalNavigation .agn-bottom .agn-home{transform:translateY(-7px);background:linear-gradient(145deg,#D8B66D,#F1E5C9);color:#101D35;border-radius:16px;padding:9px 4px;box-shadow:0 4px 14px #0003}
-    #arkanGlobalNavigation .agn-bottom .agn-home .agn-bottom-icon{color:#101D35;width:24px;height:24px;stroke-width:2}
+    #arkanGlobalNavigation .agn-bottom .agn-home .agn-bottom-icon{color:#101D35;width:25px;height:25px;stroke-width:2}
     body{padding-bottom:76px!important}
     @media(min-width:900px){#arkanGlobalNavigation .agn-bottom{left:50%;right:auto;transform:translateX(-50%);width:min(620px,70vw);border:1px solid #D8B66D55;border-bottom:0;border-radius:18px 18px 0 0}}
     @media print{#arkanGlobalNavigation{display:none!important}body{padding-bottom:0!important}}
@@ -61,11 +61,26 @@
       <div class="agn-note">سفر • سياحة • ثقة<br>نصحبكم في كل رحلة... معكم في كل وجهة</div>
     </aside>
     <nav class="agn-bottom" aria-label="التنقل الرئيسي">
-      <a href="./traveler-login.html"><span class="agn-bottom-icon" aria-hidden="true">♙</span><span>حسابي</span></a>
-      <a href="./contact.html"><span class="agn-bottom-icon" aria-hidden="true">✉</span><span>المحادثات</span></a>
-      <a class="agn-home" href="./index.html"><span class="agn-bottom-icon" aria-hidden="true">⌂</span><span>الرئيسية</span></a>
-      <a href="./flights.html"><span class="agn-bottom-icon" aria-hidden="true">▣</span><span>الخدمات</span></a>
-      <a href="./trips.html"><span class="agn-bottom-icon" aria-hidden="true">✈</span><span>الرحلات</span></a>
+      <a href="./traveler-login.html" aria-label="الملف الشخصي">
+        <svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.1-5.5 7-5.5s6.5 2 7 5.5"/></svg>
+        <span>الملف الشخصي</span>
+      </a>
+      <a href="https://wa.me/963956553485" target="_blank" rel="noopener" aria-label="خدمة العملاء">
+        <svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.5c.5 3 2 4.5 5 6l1.5-1.5 2 1c-.2 1.5-1.2 2.5-2.8 2.5-3.8-.6-6.6-3.4-7.2-7.2 0-1.6 1-2.6 2.5-2.8l1 2Z"/></svg>
+        <span>خدمة العملاء</span>
+      </a>
+      <a class="agn-home" href="./index.html" aria-label="الرئيسية">
+        <svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="./index.html#services" aria-label="الخدمات">
+        <svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span>الخدمات</span>
+      </a>
+      <a href="./trips.html" aria-label="الرحلات">
+        <svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.5-7.3L3 10.2 21 3Z"/><path d="m10.3 13.7 4.8-4.8"/></svg>
+        <span>الرحلات</span>
+      </a>
     </nav>`;
   document.body.appendChild(root);
 

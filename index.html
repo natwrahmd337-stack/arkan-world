@@ -1025,6 +1025,14 @@ function toggleLang() {
   updateLocalClock();
 }
 
+if (currentLang !== "ar") {
+  document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + currentLang);
+  });
+  const languageButton = document.querySelector(".lang");
+  if (languageButton) languageButton.textContent = "AR";
+}
+
 /* القائمة الجانبية */
 const drawerElement = document.getElementById("appDrawer");
 const drawerBackdrop = document.getElementById("drawerBackdrop");

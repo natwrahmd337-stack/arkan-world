@@ -66,22 +66,25 @@
     }
 
     .topbar {
-      height:76px;
+      min-height:88px;
       display:flex;
       align-items:center;
       justify-content:space-between;
-      padding:0 20px;
+      gap:14px;
+      padding:10px 22px;
       position:relative;
       z-index:20;
-      background:rgba(16,29,53,.88);
-      border-bottom:1px solid rgba(216,182,109,.16);
+      direction:ltr;
+      background:linear-gradient(180deg,rgba(27,49,82,.96),rgba(16,29,53,.94));
+      border-bottom:1px solid rgba(216,182,109,.24);
+      box-shadow:0 8px 24px rgba(0,0,0,.12);
       backdrop-filter:blur(18px);
     }
 
-    .brand{display:flex;align-items:center;min-width:0;max-width:160px;margin-inline-end:auto}
+    .brand{display:flex;align-items:center;min-width:0;max-width:none;margin-inline-end:auto;flex:0 1 auto}
     .brand-name{display:none!important}
-    .brand-mark{width:138px;height:42px;flex:0 1 138px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none}
-    .brand-mark img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;padding:0;filter:drop-shadow(0 1px 4px rgba(216,182,109,.18));animation:arkanLogoWrite 6.2s ease-in-out infinite;clip-path:inset(0 0 0 100%)}
+    .brand-mark{width:198px;height:60px;flex:0 0 198px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none}
+    .brand-mark img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;padding:0;filter:drop-shadow(0 2px 7px rgba(216,182,109,.22));animation:arkanLogoWrite 6.2s ease-in-out infinite;clip-path:inset(0 0 0 100%)}
     .brand-mark:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-70%;width:24%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);animation:arkanLogoShine 6.2s ease-in-out infinite;pointer-events:none}
     @keyframes arkanLogoWrite{0%,7%{clip-path:inset(0 0 0 100%);opacity:.25}40%,65%{clip-path:inset(0 0 0 0);opacity:1}94%,100%{clip-path:inset(0 0 0 100%);opacity:.25}}
     @keyframes arkanLogoShine{0%,48%{left:-70%;opacity:0}58%{opacity:.8}78%,100%{left:145%;opacity:0}}
@@ -101,7 +104,18 @@
     @keyframes splashTextIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
     @keyframes splashLineIn{to{transform:scaleX(1)}}
     @keyframes splashHalo{0%,100%{transform:scale(.97);opacity:.55}50%{transform:scale(1.03);opacity:1}}
-    @media(max-width:390px){.brand{max-width:136px}.brand-mark{width:116px;height:36px;flex-basis:116px}}
+    @media(max-width:520px){
+      .topbar{min-height:82px;padding:9px 13px;gap:8px}
+      .brand{max-width:180px}
+      .brand-mark{width:174px;height:54px;flex-basis:174px}
+      .top-actions{gap:7px}
+    }
+    @media(max-width:390px){
+      .topbar{padding-inline:10px;gap:5px}
+      .brand{max-width:158px}
+      .brand-mark{width:154px;height:49px;flex-basis:154px}
+      .top-actions{gap:5px}
+    }
     @media(prefers-reduced-motion:reduce){.brand-mark img,.brand-mark:after,.splash-plane,.arkan-splash-logo,.arkan-splash-caption,.arkan-splash-tag,.arkan-splash-line{animation:none!important;opacity:1;clip-path:none}.arkan-splash{transition:none}}
     .brand-name {
       font-size:15px;

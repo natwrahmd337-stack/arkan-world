@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101D35">
+<title>إعدادات التطبيق | أركان العالم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#101D35;--surface:#1B3152;--gold:#D8B66D;--gold2:#F1E5C9;--text:#F7F8FA;--muted:#aeb9ca}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0%,#d8b66d18,transparent 32%),linear-gradient(180deg,var(--deep),#142744 60%,var(--deep));color:var(--text);font-family:Cairo,sans-serif}
+main{width:min(100% - 32px,620px);margin:26px auto 100px}
+.page-head{margin:0 0 20px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1px}
+h1{font-size:25px;margin:3px 0;font-weight:900}
+.subtitle{font-size:12px;color:var(--muted);margin:0}
+.group{margin:18px 0}
+.group-title{font-size:13px;color:var(--gold2);font-weight:800;margin:0 4px 9px}
+.panel{background:linear-gradient(145deg,#1b3152e8,#ffffff08);border:1px solid #ffffff18;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #0002}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px}
+.setting+.setting{border-top:1px solid #ffffff13}
+.setting-main{display:flex;align-items:center;gap:12px;min-width:0}
+.icon{width:40px;height:40px;flex:0 0 40px;border:1px solid #d8b66d55;border-radius:13px;display:grid;place-items:center;color:var(--gold2);background:#d8b66d12}
+.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.name{font-size:13px;font-weight:800}
+.desc{font-size:10px;color:var(--muted);line-height:1.7;margin-top:2px}
+button{font:inherit;cursor:pointer}
+.action{border:1px solid #d8b66d70;background:#d8b66d18;color:var(--gold2);border-radius:11px;padding:8px 12px;font-size:11px;font-weight:800;white-space:nowrap}
+.langs{display:flex;gap:8px}
+.lang-choice{min-width:62px;border:1px solid #ffffff25;background:#ffffff08;color:var(--text);border-radius:10px;padding:8px 11px;font-size:11px;font-weight:800}
+.lang-choice.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--deep);border-color:transparent}
+.switch{position:relative;width:46px;height:26px;flex:0 0 46px}
+.switch input{opacity:0;width:0;height:0}
+.track{position:absolute;inset:0;background:#526078;border-radius:30px;transition:.2s}
+.track:before{content:"";position:absolute;width:18px;height:18px;top:4px;right:4px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.track{background:#b9934e}
+.switch input:checked+.track:before{transform:translateX(-20px);background:#101d35}
+.status{font-size:10px;color:var(--muted);margin-top:3px}
+.note{font-size:10px;color:var(--muted);line-height:1.9;padding:0 5px}
+@media(min-width:700px){main{margin-top:38px}.page-head{margin-bottom:26px}}
+</style>
+</head>
+<body>
+<main>
+<header class="page-head">
+<div class="eyebrow" data-ar="PILLARS OF THE WORLD" data-en="PILLARS OF THE WORLD">PILLARS OF THE WORLD</div>
+<h1 data-ar="إعدادات التطبيق" data-en="App settings">إعدادات التطبيق</h1>
+<p class="subtitle" data-ar="تحكّم بتجربتك داخل تطبيق أركان العالم" data-en="Personalize your Arkan World app experience">تحكّم بتجربتك داخل تطبيق أركان العالم</p>
+</header>
+
+<section class="group">
+<h2 class="group-title" data-ar="اللغة" data-en="Language">اللغة</h2>
+<div class="panel">
+<div class="setting">
+<div class="setting-main"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><div><div class="name" data-ar="لغة التطبيق" data-en="App language">لغة التطبيق</div><div class="desc" data-ar="اختر اللغة التي تظهر بها صفحات التطبيق" data-en="Choose the language used across the app">اختر اللغة التي تظهر بها صفحات التطبيق</div></div></div>
+<div class="langs"><button class="lang-choice" id="arBtn" type="button">العربية</button><button class="lang-choice" id="enBtn" type="button">English</button></div>
+</div>
+</div>
+</section>
+
+<section class="group">
+<h2 class="group-title" data-ar="الإشعارات" data-en="Notifications">الإشعارات</h2>
+<div class="panel">
+<div class="setting">
+<div class="setting-main"><span class="icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><div><div class="name" data-ar="إذن إشعارات الجهاز" data-en="Device notification permission">إذن إشعارات الجهاز</div><div class="desc" id="permissionText">تحقق من إذن الإشعارات أو فعّله</div></div></div>
+<button class="action" id="permissionBtn" type="button">تفعيل</button>
+</div>
+<div class="setting">
+<div class="setting-main"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4zM17 9a5 5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/></svg></span><div><div class="name" data-ar="صوت الإشعارات" data-en="Notification sound">صوت الإشعارات</div><div class="desc" data-ar="تشغيل النغمة عند وصول إشعار جديد" data-en="Play a tone when a new notification arrives">تشغيل النغمة عند وصول إشعار جديد</div></div></div>
+<label class="switch"><input id="soundToggle" type="checkbox" aria-label="صوت الإشعارات"><span class="track"></span></label>
+</div>
+</div>
+<p class="note" data-ar="ملاحظة: وصول الإشعارات يعتمد أيضاً على سماح المتصفح أو الجهاز، وعلى تفعيل خدمة الإشعارات للحساب." data-en="Note: Notifications also depend on device/browser permission and the account notification service being enabled.">ملاحظة: وصول الإشعارات يعتمد أيضاً على سماح المتصفح أو الجهاز، وعلى تفعيل خدمة الإشعارات للحساب.</p>
+</section>
+</main>
+<script>
+const lang=localStorage.getItem("arkan_language")||"ar";
+function applyLanguage(value){
+ localStorage.setItem("arkan_language",value);
+ document.documentElement.lang=value;
+ document.documentElement.dir=value==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar][data-en]").forEach(el=>el.textContent=el.getAttribute("data-"+value));
+ document.getElementById("arBtn").classList.toggle("active",value==="ar");
+ document.getElementById("enBtn").classList.toggle("active",value==="en");
+ document.title=value==="ar"?"إعدادات التطبيق | أركان العالم":"App Settings | Arkan World";
+}
+document.getElementById("arBtn").addEventListener("click",()=>applyLanguage("ar"));
+document.getElementById("enBtn").addEventListener("click",()=>applyLanguage("en"));
+applyLanguage(lang);
+const sound=document.getElementById("soundToggle");
+sound.checked=localStorage.getItem("arkan_notification_sound")!=="false";
+sound.addEventListener("change",()=>localStorage.setItem("arkan_notification_sound",sound.checked?"true":"false"));
+const permissionText=document.getElementById("permissionText");
+const permissionBtn=document.getElementById("permissionBtn");
+function refreshPermission(){
+ if(!("Notification" in window)){permissionText.textContent="هذا المتصفح لا يدعم إشعارات الويب";permissionBtn.disabled=true;permissionBtn.textContent="غير مدعوم";return;}
+ const p=Notification.permission;
+ permissionText.textContent=p==="granted"?"الإشعارات مسموحة على هذا الجهاز":p==="denied"?"تم حظر الإشعارات من إعدادات الجهاز أو المتصفح":"لم يتم منح الإذن بعد";
+ permissionBtn.textContent=p==="granted"?"مفعّل":p==="denied"?"افتح إعدادات الجهاز":"تفعيل";
+ permissionBtn.disabled=p==="granted"||p==="denied";
+}
+permissionBtn.addEventListener("click",async()=>{
+ if(!("Notification" in window))return;
+ try{await Notification.requestPermission();refreshPermission();}catch(e){permissionText.textContent="تعذر طلب الإذن من المتصفح";}
+});
+refreshPermission();
+</script>
+<script src="./arkan-navigation.js"></script>
+</body>
+</html>

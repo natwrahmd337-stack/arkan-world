@@ -27,9 +27,9 @@
     #arkanGlobalNavigation .agn-note{margin-top:24px;padding:14px;border:1px solid #D8B66D44;border-radius:13px;color:#d7deea;font-size:11px;line-height:1.9}
     #arkanGlobalNavigation .agn-bottom{position:fixed;z-index:10030;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#101D35;border-top:1px solid #D8B66D66;box-shadow:0 -8px 28px #101d3520}
     #arkanGlobalNavigation .agn-bottom a,#arkanGlobalNavigation .agn-bottom button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e8edf5;text-decoration:none;background:none;border:0;font:inherit;font-size:10px;font-weight:700;padding:4px 1px;cursor:pointer}
-    #arkanGlobalNavigation .agn-bottom .agn-bottom-icon{font-size:19px;color:#D8B66D;line-height:1.2}
+    #arkanGlobalNavigation .agn-bottom .agn-bottom-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#D8B66D;display:block;line-height:1.2}
     #arkanGlobalNavigation .agn-bottom .agn-home{transform:translateY(-7px);background:linear-gradient(145deg,#D8B66D,#F1E5C9);color:#101D35;border-radius:16px;padding:9px 4px;box-shadow:0 4px 14px #0003}
-    #arkanGlobalNavigation .agn-bottom .agn-home .agn-bottom-icon{color:#101D35;font-size:22px}
+    #arkanGlobalNavigation .agn-bottom .agn-home .agn-bottom-icon{color:#101D35;width:24px;height:24px;stroke-width:2}
     body{padding-bottom:76px!important}
     @media(min-width:900px){#arkanGlobalNavigation .agn-bottom{left:50%;right:auto;transform:translateX(-50%);width:min(620px,70vw);border:1px solid #D8B66D55;border-bottom:0;border-radius:18px 18px 0 0}}
     @media print{#arkanGlobalNavigation{display:none!important}body{padding-bottom:0!important}}
@@ -53,6 +53,7 @@
         <a href="./trips.html">الرحلات السياحية</a><a href="./umrah.html">الحج والعمرة</a><a href="./flights.html">تذاكر الطيران</a><a href="./visas.html">التأشيرات</a><a href="./index.html#services">الفنادق</a><a href="./index.html#services">المطارات</a><a href="./booking.html">بوابة الحجوزات</a>
       </div></details>
       <a class="agn-link" href="./traveler-login.html"><span class="agn-icon">♙</span>حساب المسافر</a>
+      <a class="agn-link" href="./settings.html"><span class="agn-icon">⚙</span>إعدادات التطبيق</a>
       <details class="agn-services"><summary><span class="agn-icon">✦</span>عن أركان</summary><div class="agn-sub">
         <a href="./website.html#about">من نحن</a><a href="./voices.html">اترك أثراً</a><a href="./index.html#contact">تواصل معنا</a><a href="./website.html">موقع الويب</a>
       </div></details>
@@ -60,11 +61,11 @@
       <div class="agn-note">سفر • سياحة • ثقة<br>نصحبكم في كل رحلة... معكم في كل وجهة</div>
     </aside>
     <nav class="agn-bottom" aria-label="التنقل الرئيسي">
-      <a href="./traveler-login.html"><span class="agn-bottom-icon">♙</span><span>حسابي</span></a>
-      <a href="./index.html#services"><span class="agn-bottom-icon">✈</span><span>الخدمات</span></a>
-      <a class="agn-home" href="./index.html"><span class="agn-bottom-icon">⌂</span><span>الرئيسية</span></a>
-      <a href="./website.html#about"><span class="agn-bottom-icon">✦</span><span>عن أركان</span></a>
-      <button class="agn-install" type="button"><span class="agn-bottom-icon">⇩</span><span>تحميل</span></button>
+      <a href="./traveler-login.html"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg><span>حسابي</span></a>
+      <a href="./index.html#services"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>الخدمات</span></a>
+      <a class="agn-home" href="./index.html"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5v11h13v-11M9.5 20.5v-7h5v7"/></svg><span>الرئيسية</span></a>
+      <a href="./website.html#about"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.5c-1.2 1.4-2.2 1.5-2.2 3.5M12 17.5h.01"/></svg><span>عن أركان</span></a>
+      <button class="agn-install" type="button"><svg class="agn-bottom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M5 17v4h14v-4"/></svg><span>تحميل</span></button>
     </nav>`;
   document.body.appendChild(root);
 

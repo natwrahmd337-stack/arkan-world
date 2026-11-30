@@ -1,0 +1,14 @@
+/* Shared Arkan World portal header */
+.arkan-portal-header{height:66px;min-height:66px;box-sizing:border-box;position:sticky;top:0;z-index:1000;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:5px 18px;direction:rtl;background:linear-gradient(180deg,#1B3152,#101D35);border-bottom:1px solid rgba(216,182,109,.45);box-shadow:0 7px 22px rgba(0,0,0,.16);font-family:Cairo,Arial,sans-serif}
+.arkan-portal-header *{box-sizing:border-box}
+.arkan-portal-back{justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:76px;height:40px;padding:0 12px;border:1px solid rgba(216,182,109,.65);border-radius:12px;background:rgba(255,255,255,.06);color:#F1E5C9;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+.arkan-portal-back:hover{background:rgba(216,182,109,.15)}
+.arkan-portal-back .arkan-arrow{font-size:19px;line-height:1}
+.arkan-portal-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(34vw,190px);height:54px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.arkan-portal-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.arkan-portal-title{justify-self:end;min-width:0;color:#F1E5C9;font-size:14px;font-weight:900;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arkan-portal-extra{display:flex;align-items:center;gap:6px;min-width:0}
+.arkan-portal-extra:empty{display:none}
+.arkan-portal-extra button,.arkan-portal-extra a{min-height:34px;padding:5px 9px;border:1px solid rgba(216,182,109,.4);border-radius:9px;background:rgba(255,255,255,.06);color:#F1E5C9;font:700 11px Cairo,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+@media(max-width:600px){.arkan-portal-header{height:58px;min-height:58px;padding:4px 9px;gap:5px}.arkan-portal-back{min-width:40px;width:40px;height:36px;padding:0;border-radius:10px;font-size:0}.arkan-portal-back .arkan-arrow{font-size:21px}.arkan-portal-logo{width:min(35vw,145px);height:47px}.arkan-portal-title{font-size:11px;max-width:29vw}.arkan-portal-extra{gap:4px}.arkan-portal-extra button,.arkan-portal-extra a{min-height:30px;padding:4px 6px;font-size:9px}}
+@media(max-width:360px){.arkan-portal-title{font-size:10px;max-width:27vw}.arkan-portal-logo{width:32vw}}

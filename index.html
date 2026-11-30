@@ -78,16 +78,12 @@
       backdrop-filter:blur(18px);
     }
 
-    .brand {
-      display:flex;
-      align-items:center;
-      gap:11px;
-      min-width:0;
-    }
+    .brand{display:flex;align-items:center;min-width:0;max-width:210px}
+    .brand-name{display:none!important}
 
-    .brand-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:14px;background:rgba(216,182,109,.08);border:1px solid rgba(216,182,109,.48);box-shadow:0 5px 18px rgba(0,0,0,.15);animation:arkanLogoFloat 4.8s ease-in-out infinite}
-    .brand-mark img{width:100%;height:100%;display:block;object-fit:contain;padding:3px;filter:drop-shadow(0 2px 5px rgba(216,182,109,.22))}
-    .brand-mark:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-65%;width:38%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);animation:arkanLogoShine 6.5s ease-in-out infinite;pointer-events:none}
+    .brand-mark{width:190px;height:58px;flex:0 1 190px;display:flex;align-items:center;justify-content:flex-start;position:relative;overflow:hidden;background:transparent;border:0;border-radius:0;box-shadow:none;animation:arkanLogoFloat 4.8s ease-in-out infinite}
+    .brand-mark img{width:100%;height:100%;display:block;object-fit:contain;object-position:left center;padding:0;filter:drop-shadow(0 2px 5px rgba(216,182,109,.18))}
+    .brand-mark:after{content:"";position:absolute;top:-35%;bottom:-35%;left:-65%;width:25%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);animation:arkanLogoShine 6.5s ease-in-out infinite;pointer-events:none}
     @keyframes arkanLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
     @keyframes arkanLogoShine{0%,68%{left:-65%}100%{left:140%}}
     .arkan-splash{position:fixed;inset:0;z-index:10060;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px;background:radial-gradient(circle at 50% 42%,#263f65 0%,#101D35 58%,#091426 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
